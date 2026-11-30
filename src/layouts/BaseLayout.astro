@@ -74,7 +74,7 @@ const person = {
 		'Mentoring',
 	],
 	address: { '@type': 'PostalAddress', addressLocality: 'Tallinn', addressCountry: 'EE' },
-	sameAs: ['https://linkedin.com/in/shiaulis/', 'https://github.com/shiaulis', 'https://x.com/shiaulis'],
+	sameAs: ['https://linkedin.com/in/shiaulis/', 'https://github.com/shiaulis', 'https://x.com/shiaulis', 'https://mastodon.social/@shiaulis'],
 };
 const pathname = Astro.url.pathname.replace(/\/?$/, '/');
 let structuredData: Record<string, unknown> | undefined;
@@ -146,6 +146,9 @@ const structuredDataJSON = structuredData && JSON.stringify(structuredData).repl
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:site" content="@shiaulis">
 	<meta name="twitter:creator" content="@shiaulis">
+
+	<!-- Mastodon profile verification (shows a green check next to this site on the profile) -->
+	<link rel="me" href="https://mastodon.social/@shiaulis">
 
 	<!-- Favicon -->
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg">
