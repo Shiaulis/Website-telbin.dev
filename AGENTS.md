@@ -48,7 +48,6 @@ src/
 │   ├── index.astro               - Main page (Hero + How I Help)
 │   ├── about.astro               - About page (bio, competencies, experience timeline)
 │   ├── 404.astro                 - Custom 404 error page
-│   ├── ipad-cases.astro          - Unlisted iPad case comparison page (noindex, excluded from sitemap)
 │   ├── rss.xml.ts                - RSS feed with full text of published (non-draft) blog posts at /rss.xml
 │   ├── og/
 │   │   └── [...slug].png.ts      - Build-time 1200x630 social preview image per blog post (satori + sharp)

@@ -47,8 +47,7 @@ export default defineConfig({
 		csp: {
 			directives: [
 				"default-src 'self'",
-				// /ipad-cases hotlinks product photos from these two stores.
-				"img-src 'self' https://galador.b-cdn.net https://www.euronics.ee",
+				"img-src 'self'",
 				"font-src 'self'",
 				"connect-src 'self'",
 				'upgrade-insecure-requests',
@@ -62,7 +61,7 @@ export default defineConfig({
 	},
 	integrations: [
 		sitemap({
-			filter: (page) => !/^\/(404|ipad-cases)\/?$/.test(new URL(page).pathname),
+			filter: (page) => !/^\/404\/?$/.test(new URL(page).pathname),
 		}),
 	],
 });
