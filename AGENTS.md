@@ -46,6 +46,7 @@ Frontmatter fields: `title`, `description` and `pubDate` are required. `updatedD
 ## Workflow and deploy
 
 - Every push to `master` runs `.github/workflows/deploy.yml`: check, build, then `rsync --delete` of `dist/` to production. Merging is shipping, so never push to `master` directly.
+- CodeRabbit's approval is automatic, so the owner's check is a preview. For any change that affects the rendered site, run `npm run build && npm run preview`, give the owner the preview URL and the pages to look at, and wait for their OK before you merge. Afterwards, dispose of the preview: stop the `astro preview` process and make sure nothing is still listening on its port. Do this whether they approve or not. Changes that don't affect the rendered site (docs, CI config) skip the preview.
 - Work on a branch and open a PR against `master`, ready for review (not a draft: CodeRabbit skips drafts). CI (`ci.yml`) runs `npm ci`, `check` and `build`. CodeRabbit reviews PRs automatically. Merge only when CI is green and CodeRabbit has approved, because merging deploys.
 - `rsync` updates the server but not Hostinger's CDN cache. After a change to headers in `public/.htaccess`, the owner purges the CDN cache in hPanel, so mention it in the PR.
 - PR titles are short and imperative, such as "Add Mastodon profile verification link". PRs are squash-merged.
