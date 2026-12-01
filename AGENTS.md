@@ -1,144 +1,55 @@
-# Project instructions
+# AGENTS.md
 
-## Project overview
+Personal website, portfolio and blog for **telbin.dev**. A fully static [Astro 7](https://astro.build/) site in TypeScript with vanilla CSS and no UI framework. It is hosted on Hostinger (Apache), which serves the files built into `dist/`.
 
-Personal portfolio website for Andrius Shiaulis, a Senior Software Engineer & AI Workflow Advisor. Built with Astro 7.4.12 and deployed automatically via GitHub Actions to Hostinger with rsync over SSH.
+## Commands
 
-## Communication
-
-The repository owner is a Senior iOS developer, not primarily a web developer. On every web change (Astro, HTML, CSS, SEO, or CI), include a very brief explanation of why the change is needed and what practical difference it makes.
-
-## Development commands
+Node `>=22.23.4` (CI uses Node 24). Use npm and keep `package-lock.json` in sync.
 
 ```bash
-npm ci               # Install the exact dependencies from package-lock.json
-npm run dev          # Start dev server at localhost:4321
-npm run build        # Build production site to ./dist/
-npm run preview      # Preview build locally before deploying
-npm run check        # Run Astro/TypeScript diagnostics
+npm ci            # install exact dependencies
+npm run dev       # dev server at http://localhost:4321 (shows draft posts)
+npm run check     # astro check: Astro + TypeScript diagnostics
+npm run build     # static build into dist/
+npm run preview   # serve the built dist/ locally
 ```
 
-There is no test script in `package.json`; use `npm run check` and `npm run build` to verify changes unless the user requests another verification step.
+There is no test suite or linter. `npm run check` and `npm run build` are the gate: both must pass with 0 errors and 0 warnings before you open a PR. The CSP is only applied to built pages, not in `npm run dev`. After touching scripts, styles or anything loaded by the page, run `npm run build && npm run preview` and check the browser console for CSP errors.
 
-## Architecture
+## Layout
 
-Component-based portfolio with a blog:
+- `astro.config.mjs`: site URL, self-hosted fonts (Astro Fonts API), CSP directives, sitemap.
+- `src/pages/`: routes. `index`, `about`, `404`, `blog/index`, `blog/[...slug]`, `rss.xml.ts` (full-text feed), `og/[...slug].png.ts` (per-post social image, rendered with satori + sharp).
+- `src/layouts/BaseLayout.astro`: the shared `<head>`, with SEO, Open Graph/Twitter tags, canonical URL and JSON-LD.
+- `src/components/`: page sections and `Icon.astro` (inline SVG icons). `Navigation.astro` holds the site's only client script (contact popover).
+- `src/content/blog/*.md`: blog posts. Schema in `src/content.config.ts`.
+- `src/data/experience.ts`: CV and experience data for the About page.
+- `src/styles/global.css`: all styles and the color tokens (light and dark through `prefers-color-scheme`).
+- `src/assets/`: images processed by `astro:assets`.
+- `public/`: copied as-is. `.htaccess` holds redirects (`www` to apex, `/call`), security headers, part of the CSP and cache rules.
+- `brand/` and `BRAND.md`: logo, palette and typography rules.
+- `.agents/skills/` (symlinked into `.claude/skills/`): vendored skills, pinned in `skills-lock.json`. Don't edit them by hand.
 
-```text
-src/
-├── assets/
-│   ├── hero-sketch.jpg           - Hero portrait sketch
-│   ├── author-photo.jpg          - Author photo (blog byline avatar, Person JSON-LD image)
-│   └── og-banner.png             - Default 1200x630 Open Graph / Twitter preview banner
-├── components/
-│   ├── Navigation.astro          - Top navigation bar with contact popover
-│   ├── Footer.astro              - Footer with copyright year
-│   ├── Icon.astro                - Inline SVG icons (arrow-left, external-link, info, rss)
-│   ├── HeroSection.astro         - Hero section with bio and sketch portrait
-│   ├── HowIHelpSection.astro     - Services and advisory capabilities section
-│   └── ExperienceSection.astro   - Experience timeline (uses data/experience.ts)
-├── content.config.ts             - Content Collections configuration
-├── content/
-│   └── blog/                     - Blog posts (Markdown)
-├── data/
-│   └── experience.ts             - Professional experience and competencies data
-├── layouts/
-│   └── BaseLayout.astro          - Base HTML structure with meta tags, SEO
-├── pages/
-│   ├── index.astro               - Main page (Hero + How I Help)
-│   ├── about.astro               - About page (bio, competencies, experience timeline)
-│   ├── 404.astro                 - Custom 404 error page
-│   ├── rss.xml.ts                - RSS feed with full text of published (non-draft) blog posts at /rss.xml
-│   ├── og/
-│   │   └── [...slug].png.ts      - Build-time 1200x630 social preview image per blog post (satori + sharp)
-│   └── blog/
-│       ├── index.astro           - Blog listing page
-│       └── [...slug].astro       - Dynamic blog post pages
-└── styles/
-    └── global.css                - All styles including dark mode support
+## Rules that are easy to break
 
-public/
-├── .htaccess                     - 404 page, www→apex redirect, /call → Fantastical booking redirect, security headers (incl. CSP part 1), 1-year /_astro/ caching, no-cache for HTML/XML
-├── robots.txt                    - Crawler directives
-├── favicon.svg                   - Adaptive Waypoint favicon
-└── apple-touch-icon.png          - 180x180 PNG icon for iOS/iPadOS (SVG favicons are unsupported there)
+- **CSP.** Every page gets a `<meta>` CSP with build-time hashes. Inline `style="..."` attributes are blocked, and so is anything loaded from another origin (scripts, styles, fonts, images, fetches). Put styles in `global.css` or a component `<style>` block, and keep every asset local. Never add `default-src`, `script-src` or `style-src` to `public/.htaccess`, because a header can't carry the hashes. If you add a new kind of resource, update `security.csp` in `astro.config.mjs`.
+- **No syntax highlighting.** Shiki is turned off because it writes inline styles. Code blocks are styled by `.post-content pre` in `global.css`.
+- **Fonts** come only from `fonts` in `astro.config.mjs`, never from Google Fonts or a CDN. The OG image route reads `.woff` files from `node_modules/@fontsource/*` directly.
+- **Colors** come from the CSS custom properties in `global.css`, never hard-coded. Text must meet WCAG AA (4.5:1) on every background it appears on, in both themes. Follow `BRAND.md` for brand accent use and typography.
+- **JavaScript** is kept to the minimum. Prefer HTML and CSS platform features (popover, `:has()`, anchor positioning). The page must still work without JS, and motion must respect `prefers-reduced-motion`.
+- **Dates** are formatted with `timeZone: 'UTC'` so build machines don't shift them.
 
-brand/                            - Waypoint logo SVGs, usage sheet, and LinkedIn banner
-BRAND.md                          - Brand guidelines, palette tokens, and logo usage
-```
+## Blog posts
 
-To add a section, create a component in `src/components/` and import it in `src/pages/index.astro`.
+Frontmatter fields: `title`, `description` and `pubDate` are required. `updatedDate`, `draft`, `tags` and `image` are optional. `draft: true` posts show in `npm run dev` only. Production pages and OG images leave them out, and RSS leaves them out even in dev. Put post images in `public/` and link them by absolute path (`/images/x.png`): the RSS feed can't resolve relative image paths. The slug is the file name.
 
-## Blog post management
+## Workflow and deploy
 
-Blog posts are written directly in Obsidian. The user's Obsidian vault points to `src/content/blog/`.
-
-- The user creates Markdown files there.
-- Work in progress posts can use `draft: true` in frontmatter.
-- When asked to publish a draft, remove `draft: true` (or set it to `false`).
-- Drafts are included in local development previews and filtered from the production listing and generated routes. The `draft` flag is a publishing control, not a privacy control for source files committed to the repository.
-- Drafts appear in the local `/blog` listing and can be previewed at their `/blog/<slug>/` URL.
-- `.obsidian/` is gitignored.
-
-Frontmatter format:
-
-```yaml
----
-title: "Post Title"
-description: "Brief description"
-pubDate: 2025-10-03
-updatedDate: 2025-10-10  # Optional: shown as "Updated" and used as the modified date
-draft: true              # Optional: true hides the post from published listing
-tags: ["tag1", "tag2"]
-image: "/images/post.png" # Optional: overrides the generated /og/<slug>.png preview image
----
-
-Post content here...
-```
-
-Required fields: `title` (string), `description` (string), and `pubDate` (date in `YYYY-MM-DD` format). Optional fields: `updatedDate` (date), `draft` (boolean), `tags` (array of strings), and `image` (string path or URL; overrides the generated Open Graph image).
-
-Put post images in `public/` and reference them by absolute path (`![](/images/pic.png)`). The RSS feed uses the stored post HTML, which can't resolve images placed next to the post (`![](./pic.png)`).
-
-## Deployment
-
-Pushes to `master` automatically trigger `.github/workflows/deploy.yml`, which builds the Astro site and deploys `dist/` to Hostinger with rsync over SSH (key-based login, pinned host key). The required `SSH_HOST`, `SSH_PORT`, `SSH_USER`, `SSH_TARGET_DIR`, `SSH_PRIVATE_KEY`, and `SSH_KNOWN_HOSTS` secrets are already configured.
-
-Hostinger's CDN (`server: hcdn`) sits in front of the site and caches static assets (images, fonts, CSS, JS) together with their response headers. After a deploy that changes `public/.htaccess` headers, purge the CDN cache in hPanel (the website's CDN settings) so cached assets pick up the new headers. HTML and XML aren't cached by the CDN (`x-hcdn-cache-status: DYNAMIC`) and send `Cache-Control: no-cache`, so new pages show up immediately.
-
-CI (`.github/workflows/ci.yml`) and deploy both build on Node 24 LTS. `engines.node` in `package.json` (`>=22.23.4`) mirrors Astro 7's own minimum.
-
-Before deploying, let the user test changes locally:
-
-1. Make the requested changes.
-2. Run `npm run dev` and make the local preview available at `http://localhost:4321/`.
-3. Let the user preview and approve the changes.
-4. Only after approval, commit, push, and deploy.
-5. Monitor the GitHub Actions deployment to completion.
-
-Never push changes without the user's testing and approval first.
-
-## Key features
-
-- Type-safe blog content collections with Markdown and tags.
-- Experience timeline driven by `src/data/experience.ts`.
-- Automatic dark mode via CSS media queries.
-- Open Graph and Twitter Card metadata, including publish dates, image alt text, and per-post generated preview images (`/og/<slug>.png`; a post's `image` frontmatter overrides it).
-- Full-text RSS feed at `/rss.xml` (published posts only), advertised via `<link rel="alternate">` and linked from the blog index.
-- JSON-LD structured data (Person/WebSite on home, ProfilePage on About, BlogPosting on posts) built in `BaseLayout.astro`.
-- Responsive mobile navigation and layouts.
-- Enforced Content-Security-Policy in two parts. `security.csp` in `astro.config.mjs` makes Astro add a `<meta>` CSP to every page with build-time sha256 hashes of its bundled inline scripts and styles, so editing those needs no manual hash updates. `public/.htaccess` sends `frame-ancestors`, `object-src`, `base-uri` and `form-action` as a header; never add `default-src`, `script-src` or `style-src` there, because it would block the hashed inline code.
-  - Loading anything from a new external host (image, font, script, `fetch`) needs that host added to the matching directive in `astro.config.mjs`.
-  - These are not hashed and will be blocked: `<script is:inline>`, inline `style="..."` attributes, inline event handlers (`onclick=`), and Shiki syntax highlighting (turned off via `markdown.syntaxHighlight: false`; use Prism plus a theme stylesheet if highlighting is wanted).
-  - CSP isn't applied by `npm run dev`; verify with `npm run build && npm run preview` and check the browser console for "Content Security Policy" errors.
-
-## Review guidelines
-
-When reviewing pull requests for this repository:
-
-- Focus on real issues: broken routes/links, Astro/TypeScript errors, accessibility regressions, SEO/Open Graph metadata mistakes, light/dark mode contrast problems, and CI/security risks.
-- Skip minor formatting or stylistic nitpicks.
-- For dependency updates (e.g. Dependabot PRs), check for breaking changes or peer-dependency conflicts with Astro and `@astrojs/check`.
-- Keep feedback concise and explain web-specific issues briefly in practical terms.
-
-CodeRabbit auto-approval is intentionally enabled (`reviews.auto_approvals` in `.coderabbit.yaml`): CodeRabbit approves PRs that have no open findings. For agent-driven PRs, that approval is the merge gate, together with passing CI. `master` has no branch protection, so the owner can still merge or block any PR whatever CodeRabbit says.
+- Every push to `master` runs `.github/workflows/deploy.yml`: check, build, then `rsync --delete` of `dist/` to production. Merging is shipping, so never push to `master` directly.
+- CodeRabbit's approval is automatic, so the owner's check is a preview. For any change that affects the rendered site, run `npm run build && npm run preview`, give the owner the preview URL and the pages to look at, and wait for their OK before you merge. Afterwards, dispose of the preview: stop the `astro preview` process and make sure nothing is still listening on its port. Do this whether they approve or not. Changes that don't affect the rendered site (docs, CI config) skip the preview.
+- Work on a branch and open a PR against `master`, ready for review (not a draft: CodeRabbit skips drafts). CI (`ci.yml`) runs `npm ci`, `check` and `build`. CodeRabbit reviews PRs automatically. Merge only when CI is green and CodeRabbit has approved, because merging deploys.
+- `rsync` updates the server but not Hostinger's CDN cache. After a change to headers in `public/.htaccess`, the owner purges the CDN cache in hPanel, so mention it in the PR.
+- PR titles are short and imperative, such as "Add Mastodon profile verification link". PRs are squash-merged.
+- GitHub Actions are pinned to full commit SHAs with a version comment. Keep them that way. Dependabot opens the bump PRs.
+- When behavior, structure or commands change, update `README.md` (and `BRAND.md` for visual changes) in the same PR.
+- For HTML, CSS or client-side JS work, use the `modern-web-guidance` skill first.
