@@ -46,7 +46,7 @@ Frontmatter fields: `title`, `description` and `pubDate` are required. `updatedD
 ## Workflow and deploy
 
 - Every push to `master` runs `.github/workflows/deploy.yml`: check, build, then `rsync --delete` of `dist/` to production. Merging is shipping, so never push to `master` directly.
-- Work on a branch and open a PR against `master`. CI (`ci.yml`) runs `npm ci`, `check` and `build`. CodeRabbit reviews PRs automatically.
+- Work on a branch and open a PR against `master`, ready for review (not a draft: CodeRabbit skips drafts). CI (`ci.yml`) runs `npm ci`, `check` and `build`. CodeRabbit reviews PRs automatically.
 - PR titles are short and imperative, such as "Add Mastodon profile verification link". PRs are squash-merged.
 - GitHub Actions are pinned to full commit SHAs with a version comment. Keep them that way. Dependabot opens the bump PRs.
 - When behavior, structure or commands change, update `README.md` (and `BRAND.md` for visual changes) in the same PR.
