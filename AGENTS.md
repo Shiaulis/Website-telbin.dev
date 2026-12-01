@@ -14,7 +14,7 @@ npm run build     # static build into dist/
 npm run preview   # serve the built dist/ locally
 ```
 
-There is no test suite or linter. `npm run check` and `npm run build` are the gate: both must pass with 0 errors and 0 warnings before you open a PR.
+There is no test suite or linter. `npm run check` and `npm run build` are the gate: both must pass with 0 errors and 0 warnings before you open a PR. The CSP is only applied to built pages, not in `npm run dev`. After touching scripts, styles or anything loaded by the page, run `npm run build && npm run preview` and check the browser console for CSP errors.
 
 ## Layout
 
@@ -46,7 +46,8 @@ Frontmatter fields: `title`, `description` and `pubDate` are required. `updatedD
 ## Workflow and deploy
 
 - Every push to `master` runs `.github/workflows/deploy.yml`: check, build, then `rsync --delete` of `dist/` to production. Merging is shipping, so never push to `master` directly.
-- Work on a branch and open a PR against `master`, ready for review (not a draft: CodeRabbit skips drafts). CI (`ci.yml`) runs `npm ci`, `check` and `build`. CodeRabbit reviews PRs automatically.
+- Work on a branch and open a PR against `master`, ready for review (not a draft: CodeRabbit skips drafts). CI (`ci.yml`) runs `npm ci`, `check` and `build`. CodeRabbit reviews PRs automatically. Merge only when CI is green and CodeRabbit has approved, because merging deploys.
+- `rsync` updates the server but not Hostinger's CDN cache. After a change to headers in `public/.htaccess`, the owner purges the CDN cache in hPanel, so mention it in the PR.
 - PR titles are short and imperative, such as "Add Mastodon profile verification link". PRs are squash-merged.
 - GitHub Actions are pinned to full commit SHAs with a version comment. Keep them that way. Dependabot opens the bump PRs.
 - When behavior, structure or commands change, update `README.md` (and `BRAND.md` for visual changes) in the same PR.
