@@ -90,6 +90,15 @@ Post content here...
 
 Pushes to `master` run [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (`npm run verify`: check, then build) and never deploy. To go live, run [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) by hand (Actions > Deploy to Hostinger > Run workflow, branch `master`): it runs `npm run verify` and syncs `./dist/` to Hostinger with rsync over SSH.
 
+## Related
+
+Other projects made under the telbin.dev brand:
+
+- [Eesti Ilm](https://eestiilm.app) ([app](https://github.com/Shiaulis/Eesti-Ilm), [website](https://github.com/Shiaulis/Website-eestiilm), [design book](https://github.com/Shiaulis/DesignBook-eestiilm)): iOS weather app for Estonia
+- [Elisa's website](https://github.com/Shiaulis/website-elisa), built on the same Astro and Hostinger setup
+
+Shared rules for all telbin.dev projects (git workflow, agent setup, web stack) live in [telbin-home](https://github.com/Shiaulis/telbin-home), a private repo.
+
 ## License
 
 - **Source code** (Astro components, layouts, styles, and configuration): [MIT License](LICENSE)
