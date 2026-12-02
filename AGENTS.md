@@ -2,6 +2,8 @@
 
 Personal website, portfolio and blog for **telbin.dev**. A fully static [Astro 7](https://astro.build/) site in TypeScript with vanilla CSS and no UI framework. It is hosted on Hostinger (Apache), which serves the files built into `dist/`.
 
+Shared rules for all telbin.dev repos (git, web stack, Eesti Ilm product docs) live in [telbin-home](https://github.com/Shiaulis/telbin-home) (`AGENTS.md`, `docs/`). This file holds only what is specific to this repo and wins for work inside it.
+
 ## Commands
 
 Node 24 (`.node-version`, which CI and deploy read). Use npm and keep `package-lock.json` in sync.
