@@ -1020,6 +1020,15 @@ footer {
     opacity: 0.8;
 }
 
+.post-content img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 24px 0;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
 @media (max-width: 600px) {
     .blog-section {
         padding: 40px 20px;
