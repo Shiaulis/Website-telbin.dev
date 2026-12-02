@@ -4,17 +4,18 @@ Personal website, portfolio and blog for **telbin.dev**. A fully static [Astro 7
 
 ## Commands
 
-Node `>=22.23.4` (CI uses Node 24). Use npm and keep `package-lock.json` in sync.
+Node 24 (`.node-version`, which CI and deploy read). Use npm and keep `package-lock.json` in sync.
 
 ```bash
 npm ci            # install exact dependencies
 npm run dev       # dev server at http://localhost:4321 (shows draft posts)
 npm run check     # astro check: Astro + TypeScript diagnostics
 npm run build     # static build into dist/
+npm run verify    # check, then build: the gate CI and deploy run
 npm run preview   # serve the built dist/ locally
 ```
 
-There is no test suite or linter. `npm run check` and `npm run build` are the gate: both must pass with 0 errors and 0 warnings before you push. The CSP is only applied to built pages, not in `npm run dev`. After touching scripts, styles or anything loaded by the page, run `npm run build && npm run preview` and check the browser console for CSP errors.
+There is no test suite or linter. `npm run verify` (check, then build) is the gate: it must pass with 0 errors and 0 warnings before you push. The CSP is only applied to built pages, not in `npm run dev`. After touching scripts, styles or anything loaded by the page, run `npm run build && npm run preview` and check the browser console for CSP errors.
 
 ## Layout
 
@@ -45,9 +46,9 @@ Frontmatter fields: `title`, `description` and `pubDate` are required. `updatedD
 
 ## Workflow and deploy
 
-- Pushing does not deploy (owner decision, 2 December 2026). Every push to `master` (and every PR) runs `.github/workflows/ci.yml`: `npm ci`, `check` and `build`. The site goes live only when the owner runs `.github/workflows/deploy.yml` by hand (GitHub > Actions > Deploy to Hostinger > Run workflow, branch `master`): check, build, then `rsync --delete` of `dist/` to production. Agents never start a deploy unless the owner asks.
+- Pushing does not deploy (owner decision, 2 December 2026). Every push to `master` (and every PR) runs `.github/workflows/ci.yml`: `npm ci` and `npm run verify`. The site goes live only when the owner runs `.github/workflows/deploy.yml` by hand (GitHub > Actions > Deploy to Hostinger > Run workflow, branch `master`): `npm run verify`, then `rsync --delete` of `dist/` to production. Agents never start a deploy unless the owner asks.
 - The owner's check is a preview, done before the deploy rather than before the push. For any change that affects the rendered site, run `npm run build && npm run preview`, give the owner the preview URL and the pages to look at, and tell them what is waiting for deploy. Afterwards, dispose of the preview: stop the `astro preview` process and make sure nothing is still listening on its port. Changes that don't affect the rendered site (docs, CI config) need no preview.
-- Push straight to `master`, no PRs (owner decision, 2 December 2026): `git pull --rebase`, run `npm run check` and `npm run build`, then push. Never force-push `master`; it keeps linear history. Check that CI is green before telling the owner a change is ready to deploy.
+- Push straight to `master`, no PRs (owner decision, 2 December 2026): `git pull --rebase`, run `npm run verify`, then push. Never force-push `master`; it keeps linear history. Check that CI is green before telling the owner a change is ready to deploy.
 - `rsync` updates the server but not Hostinger's CDN cache. After a change to headers in `public/.htaccess`, the owner purges the CDN cache in hPanel, so tell them when it is ready to deploy.
 - Commit subjects are short and imperative, such as "Add Mastodon profile verification link".
 - GitHub Actions are pinned to full commit SHAs with a version comment. Keep them that way. Dependabot opens the bump PRs.

@@ -17,7 +17,7 @@
     <a href="https://telbin.dev"><strong>telbin.dev</strong></a> ·
     <a href="BRAND.md">Brand Guide</a> ·
     <a href="https://github.com/Shiaulis/Website-telbin.dev/actions/workflows/deploy.yml">
-      <img src="https://github.com/Shiaulis/Website-telbin.dev/actions/workflows/deploy.yml/badge.svg" alt="Deploy to Hostinger via rsync over SSH">
+      <img src="https://github.com/Shiaulis/Website-telbin.dev/actions/workflows/deploy.yml/badge.svg" alt="Deploy to Hostinger">
     </a>
   </p>
 </div>
@@ -34,7 +34,7 @@ Built with [Astro](https://astro.build/) as a fast, zero-JavaScript-framework st
 - **SEO & sharing ready** — Canonical URLs, auto-generated XML sitemap (`@astrojs/sitemap`), Open Graph & Twitter card metadata with a generated preview image per post (`/og/<slug>.png`), JSON-LD structured data, and a custom `404` page.
 - **Full-text RSS feed** — Published posts at `/rss.xml`, advertised in every page's `<head>` and linked from the blog index.
 - **Security headers & CSP** — Enforced Content-Security-Policy (build-time hashes via `security.csp` in `astro.config.mjs`, plus a header part in `public/.htaccess`), HSTS and other security headers.
-- **Automated deployment** — Validated with `astro check` and deployed to Hostinger via GitHub Actions on every push to `master`.
+- **Checked on every push, deployed by hand** — CI runs `astro check` and the build on every push to `master`; a manual GitHub Actions run deploys to Hostinger.
 
 ## Tech Stack
 
@@ -88,7 +88,7 @@ Post content here...
 
 ## Deployment
 
-Pushes to `master` automatically trigger [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which runs `npm ci`, verifies types with `npm run check`, builds `./dist/`, and syncs the output to Hostinger with rsync over SSH.
+Pushes to `master` run [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (`npm run verify`: check, then build) and never deploy. To go live, run [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) by hand (Actions > Deploy to Hostinger > Run workflow, branch `master`): it runs `npm run verify` and syncs `./dist/` to Hostinger with rsync over SSH.
 
 ## License
 
