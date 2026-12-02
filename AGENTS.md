@@ -45,10 +45,10 @@ Frontmatter fields: `title`, `description` and `pubDate` are required. `updatedD
 
 ## Workflow and deploy
 
-- Every push to `master` runs `.github/workflows/deploy.yml`: check, build, then `rsync --delete` of `dist/` to production. Pushing is shipping.
-- The owner's check is a preview. For any change that affects the rendered site, run `npm run build && npm run preview`, give the owner the preview URL and the pages to look at, and wait for their OK before you push to `master`. Afterwards, dispose of the preview: stop the `astro preview` process and make sure nothing is still listening on its port. Do this whether they approve or not. Changes that don't affect the rendered site (docs, CI config) skip the preview.
-- Push straight to `master`, no PRs (owner decision, 2 December 2026): `git pull --rebase`, run `npm run check` and `npm run build`, then push. Never force-push `master`; it keeps linear history. CI (`ci.yml`) runs `npm ci`, `check` and `build` on the push.
-- `rsync` updates the server but not Hostinger's CDN cache. After a change to headers in `public/.htaccess`, the owner purges the CDN cache in hPanel, so tell them when you push.
+- Pushing does not deploy (owner decision, 2 December 2026). Every push to `master` (and every PR) runs `.github/workflows/ci.yml`: `npm ci`, `check` and `build`. The site goes live only when the owner runs `.github/workflows/deploy.yml` by hand (GitHub > Actions > Deploy to Hostinger > Run workflow, branch `master`): check, build, then `rsync --delete` of `dist/` to production. Agents never start a deploy unless the owner asks.
+- The owner's check is a preview, done before the deploy rather than before the push. For any change that affects the rendered site, run `npm run build && npm run preview`, give the owner the preview URL and the pages to look at, and tell them what is waiting for deploy. Afterwards, dispose of the preview: stop the `astro preview` process and make sure nothing is still listening on its port. Changes that don't affect the rendered site (docs, CI config) need no preview.
+- Push straight to `master`, no PRs (owner decision, 2 December 2026): `git pull --rebase`, run `npm run check` and `npm run build`, then push. Never force-push `master`; it keeps linear history. Check that CI is green before telling the owner a change is ready to deploy.
+- `rsync` updates the server but not Hostinger's CDN cache. After a change to headers in `public/.htaccess`, the owner purges the CDN cache in hPanel, so tell them when it is ready to deploy.
 - Commit subjects are short and imperative, such as "Add Mastodon profile verification link".
 - GitHub Actions are pinned to full commit SHAs with a version comment. Keep them that way. Dependabot opens the bump PRs.
 - When behavior, structure or commands change, update `README.md` (and `BRAND.md` for visual changes) in the same commit.
