@@ -1,0 +1,22 @@
+# telbin.dev
+
+> Personal website and blog of Andrius Shiaulis, a Senior Software Engineer and Technical Advisor based in Tallinn, Estonia, with 11+ years of experience (Pipedrive, Readdle). He helps teams bring practical AI workflows into daily work.
+
+## Pages
+
+- [Home](https://telbin.dev/): Who Andrius is and how he helps teams.
+- [About](https://telbin.dev/about/): Background, experience and focus areas.
+- [Blog](https://telbin.dev/blog/): Posts on AI-assisted software development and shipping products.
+- [RSS feed](https://telbin.dev/rss.xml): Full-text feed of all posts.
+
+## Blog posts
+
+- [Finally finishing my website: what AI changed for me](https://telbin.dev/blog/finally-finishing-my-website/): How AI coding agents turned years of unfinished personal website attempts into a real product.
+- [What I've learned while shipping my app with AI](https://telbin.dev/blog/what-ive-learned-while-shipping-my-app/): Reviving the iOS weather app Eesti Ilm in a week with AI agents.
+- [Exploring Astro + Claude Code](https://telbin.dev/blog/exploring-astro-claude-code/): Building this website with Astro and Claude Code.
+
+## Elsewhere
+
+- [GitHub](https://github.com/shiaulis)
+- [LinkedIn](https://linkedin.com/in/shiaulis/)
+- [Mastodon](https://mastodon.social/@shiaulis)

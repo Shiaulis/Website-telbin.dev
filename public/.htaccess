@@ -25,6 +25,12 @@ ErrorDocument 404 /404.html
   # so it would block the site's inline scripts and styles.
   Header always set Content-Security-Policy "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
 
+  # Discovery hints for crawlers and agents (RFC 8288 Link header), homepage only.
+  <If "%{REQUEST_URI} == '/'">
+    Header always add Link "</sitemap-index.xml>; rel=\"sitemap\"; type=\"application/xml\""
+    Header always add Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  </If>
+
   # HTML pages, rss.xml and sitemaps keep the same URL across deploys: make browsers check for a
   # newer version on every visit (a cheap 304 when nothing changed) instead of guessing a lifetime
   # and showing a stale page that points at deleted /_astro/ files. Never matches /_astro/ files.

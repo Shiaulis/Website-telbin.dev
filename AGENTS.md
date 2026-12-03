@@ -56,3 +56,4 @@ Frontmatter fields: `title`, `description` and `pubDate` are required. `updatedD
 - GitHub Actions are pinned to full commit SHAs with a version comment. Keep them that way. Dependabot opens the bump PRs.
 - When behavior, structure or commands change, update `README.md` (and `BRAND.md` for visual changes) in the same commit.
 - For HTML, CSS or client-side JS work, use the `modern-web-guidance` skill first.
+- New or changed pages must follow the AI visibility checklist in telbin-home docs/web-stack.md.
