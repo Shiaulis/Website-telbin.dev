@@ -1,6 +1,19 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { frontMatterDay, lastCommitDay, newestDay } from './sitemap-lastmod.mjs';
+
+// <lastmod> of a sitemap URL: the post's own date, or the last Git commit that touched the page's
+// source, never the build time.
+/** @param {string} pathname */
+function lastModified(pathname) {
+	const post = /^\/blog\/([^/]+)\/$/.exec(pathname)?.[1];
+	if (post) return frontMatterDay(`src/content/blog/${post}.md`);
+	if (pathname === '/') return lastCommitDay('src/pages/index.astro', 'src/components');
+	if (pathname === '/about/') return lastCommitDay('src/pages/about.astro', 'src/data/experience.ts');
+	if (pathname === '/blog/') return lastCommitDay('src/pages/blog/index.astro', 'src/content/blog');
+	return undefined;
+}
 
 // https://astro.build/config
 export default defineConfig({
@@ -61,6 +74,10 @@ export default defineConfig({
 	},
 	integrations: [
 		sitemap({
+			serialize(item) {
+				const lastmod = lastModified(new URL(item.url).pathname);
+				return lastmod ? { ...item, lastmod } : item;
+			},
 			filter: (page) => !/^\/404\/?$/.test(new URL(page).pathname),
 		}),
 	],

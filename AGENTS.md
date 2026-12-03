@@ -21,6 +21,7 @@ There is no test suite or linter. `npm run verify` (check, then build) is the ga
 
 ## Layout
 
+- `sitemap-lastmod.mjs`: deterministic sitemap `<lastmod>` dates (front matter or Git commit day); CI and deploy check out full history for it.
 - `astro.config.mjs`: site URL, self-hosted fonts (Astro Fonts API), CSP directives, sitemap.
 - `src/pages/`: routes. `index`, `about`, `404`, `blog/index`, `blog/[...slug]`, `rss.xml.ts` (full-text feed), `og/[...slug].png.ts` (per-post social image, rendered with satori + sharp).
 - `src/layouts/BaseLayout.astro`: the shared `<head>`, with SEO, Open Graph/Twitter tags, canonical URL and JSON-LD.
