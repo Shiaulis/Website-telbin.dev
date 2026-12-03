@@ -31,6 +31,7 @@ There is no test suite or linter. `npm run verify` (check, then build) is the ga
 - `src/styles/global.css`: all styles and the color tokens (light and dark through `prefers-color-scheme`).
 - `src/assets/`: images processed by `astro:assets`.
 - `public/`: copied as-is. `.htaccess` holds redirects (`www` to apex, `/call`), security headers, part of the CSP and cache rules.
+- `public/spilno-preview/`: a temporary, prebuilt prototype of the Spilno Library website (source: the local `spilno-website` repo, built with `base: '/spilno-preview'`, no sitemap, `noindex`), shown at `telbin.dev/spilno-preview/` for the library's layout feedback. Generated files: don't edit them by hand, replace the whole folder with a fresh build. Delete the folder once the real spilno.ee launches.
 - `brand/` and `BRAND.md`: logo, palette and typography rules.
 - `.agents/skills/` (symlinked into `.claude/skills/`): vendored skills, pinned in `skills-lock.json`. Don't edit them by hand.
 
