@@ -1,5 +1,0 @@
-# Spilno Library website prototype, shown to the library for layout feedback. Not a public page:
-# keep it out of search engines and AI indexes. Remove this folder once the real site launches.
-<IfModule mod_headers.c>
-  Header always set X-Robots-Tag "noindex, nofollow"
-</IfModule>

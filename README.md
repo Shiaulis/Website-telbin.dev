@@ -50,7 +50,6 @@ Built with [Astro](https://astro.build/) as a fast, zero-JavaScript-framework st
 - `src/components/` and `src/layouts/` — UI sections and the shared HTML head (SEO, Open Graph, JSON-LD)
 - `src/content/blog/` — Markdown blog posts
 - `public/` — files served as-is (`.htaccess`, favicons, `robots.txt` with Content-Signal AI preferences, `llms.txt`; add new posts to `llms.txt`)
-- `public/spilno-preview/` — temporary prebuilt Spilno Library prototype at `/spilno-preview/` (noindex, not in the sitemap)
 - `brand/` — Waypoint logo SVGs and banners (see [`BRAND.md`](BRAND.md))
 
 See [`AGENTS.md`](AGENTS.md) for the full project map.
