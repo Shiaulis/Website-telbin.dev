@@ -13,9 +13,9 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 <IfModule mod_headers.c>
-  # HSTS: cautious 1-day start, no includeSubDomains, no preload.
-  # Raise max-age to 31536000 (1 year) once this has been live without problems.
-  Header always set Strict-Transport-Security "max-age=86400"
+  # HSTS: one year (TEL-20, raised after the 1-day start ran without problems).
+  # No includeSubDomains, no preload: both would cover every subdomain and are hard to undo.
+  Header always set Strict-Transport-Security "max-age=31536000"
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
