@@ -1,6 +1,16 @@
 ---
+import Icon from './Icon.astro';
+
 const isAbout = Astro.url.pathname.startsWith('/about');
 const isBlog = Astro.url.pathname.startsWith('/blog');
+
+// Icon-only links under the contact rows. The label and handle are read out by screen readers.
+const socials: { label: string; handle: string; href: string; icon: 'github' | 'x' | 'instagram' | 'facebook' }[] = [
+	{ label: 'GitHub', handle: '@shiaulis', href: 'https://github.com/shiaulis', icon: 'github' },
+	{ label: 'X', handle: '@Shiaulis', href: 'https://x.com/Shiaulis', icon: 'x' },
+	{ label: 'Instagram', handle: '@shiaulis', href: 'https://www.instagram.com/shiaulis/', icon: 'instagram' },
+	{ label: 'Facebook', handle: 'shiaulis', href: 'https://www.facebook.com/shiaulis', icon: 'facebook' },
+];
 ---
 
 <nav aria-label="Primary">
@@ -109,61 +119,22 @@ const isBlog = Astro.url.pathname.startsWith('/blog');
 					</svg>
 				</a>
 
-				<a
-					href="https://github.com/shiaulis"
-					target="_blank"
-					rel="noopener noreferrer"
-					class="contact-item"
-				>
-					<span class="contact-item-text">
-						<span class="contact-item-label">GitHub</span>
-						<span class="contact-item-value">@shiaulis</span>
-					</span>
-					<svg
-						class="contact-item-icon"
-						width="18"
-						height="18"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						aria-hidden="true"
-					>
-						<path d="M14 4h6v6"></path>
-						<path d="M20 4l-9 9"></path>
-						<path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"></path>
-					</svg>
-				</a>
-
-				<a
-					href="https://mastodon.social/@shiaulis"
-					target="_blank"
-					rel="me noopener noreferrer"
-					class="contact-item"
-				>
-					<span class="contact-item-text">
-						<span class="contact-item-label">Mastodon</span>
-						<span class="contact-item-value">@shiaulis@mastodon.social</span>
-					</span>
-					<svg
-						class="contact-item-icon"
-						width="18"
-						height="18"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						aria-hidden="true"
-					>
-						<path d="M14 4h6v6"></path>
-						<path d="M20 4l-9 9"></path>
-						<path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"></path>
-					</svg>
-				</a>
+				<ul class="contact-social" aria-label="Social profiles">
+					{socials.map((social) => (
+						<li>
+							<a
+								href={social.href}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="contact-social-link"
+								aria-label={`${social.label} (${social.handle})`}
+								title={social.label}
+							>
+								<Icon name={social.icon} />
+							</a>
+						</li>
+					))}
+				</ul>
 			</div>
 		</div>
 	</div>

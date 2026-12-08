@@ -281,6 +281,38 @@ nav .nav-right {
     color: var(--text-color);
 }
 
+.contact-social {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    margin: 6px 0 0;
+    padding: 8px 4px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.contact-social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 44px;
+    block-size: 44px;
+    border-radius: 10px;
+    color: var(--text-color);
+    font-size: 20px;
+    transition: background-color 0.15s ease;
+}
+
+.contact-social-link:hover,
+.contact-social-link:focus-visible {
+    background-color: var(--surface-color);
+    color: var(--text-color);
+}
+
+.contact-social-link:focus-visible {
+    outline: 2px solid var(--link-color);
+    outline-offset: -2px;
+}
+
 .contact-copy-item .icon-check {
     display: none;
     color: var(--link-color);
@@ -788,21 +820,58 @@ footer {
     opacity: 0.8;
 }
 
-.blog-feed {
-    margin-bottom: 40px;
-    font-size: 14px;
+.blog-subscribe {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+    margin-block: 28px 40px;
+    padding: 20px 24px;
+    border-radius: 8px;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
 }
 
-.blog-feed a {
+.blog-subscribe-text {
+    flex: 1 1 280px;
+}
+
+.blog-subscribe h2 {
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.blog-subscribe p {
+    font-size: 15px;
+    color: var(--muted-text-color);
+}
+
+.blog-subscribe-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+}
+
+.blog-subscribe-button {
+    gap: 8px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.blog-subscribe-rss {
+    font-size: 14px;
     color: var(--link-color);
     text-decoration: none;
+    white-space: nowrap;
 }
 
-.blog-feed a:hover {
+.blog-subscribe-rss:hover {
     text-decoration: underline;
 }
 
-.blog-feed .icon {
+.blog-subscribe-rss .icon {
     margin-right: 4px;
     vertical-align: -0.125em;
 }

@@ -32,7 +32,7 @@ Built with [Astro](https://astro.build/) as a fast, zero-JavaScript-framework st
 - **Adaptive Waypoint brand system** — Light and dark mode color tokens (`#4D6B1A` sage / `#CBD689` lime) paired with **Plus Jakarta Sans**. Full specifications and SVG assets live in [`BRAND.md`](BRAND.md).
 - **Obsidian-friendly blog** — Type-safe Markdown blog powered by Astro Content Collections (`src/content/blog/`) with draft preview support.
 - **SEO & sharing ready** — Canonical URLs, auto-generated XML sitemap (`@astrojs/sitemap`), Open Graph & Twitter card metadata with a generated preview image per post (`/og/<slug>.png`), JSON-LD structured data, and a custom `404` page.
-- **Full-text RSS feed** — Published posts at `/rss.xml`, advertised in every page's `<head>` and linked from the blog index.
+- **Full-text RSS feed** — Published posts at `/rss.xml`, advertised in every page's `<head>` and linked from the blog index, next to the Substack subscribe card.
 - **Security headers & CSP** — Enforced Content-Security-Policy (build-time hashes via `security.csp` in `astro.config.mjs`, plus a header part in `public/.htaccess`), HSTS and other security headers.
 - **Checked on every push, deployed by hand** — CI runs `astro check` and the build on every push to `master`; a manual GitHub Actions run deploys to Hostinger.
 
