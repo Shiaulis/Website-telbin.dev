@@ -2,6 +2,8 @@
 import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import { join } from 'node:path';
+import sharp from 'sharp';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navigation from '../../components/Navigation.astro';
 import Footer from '../../components/Footer.astro';
@@ -21,6 +23,22 @@ type Props = CollectionEntry<'blog'>;
 
 const post = Astro.props;
 const { Content } = await render(post);
+
+// Link previews want og:image:width/height. The generated /og/<slug>.png is always 1200x630; for a
+// custom `image` from public/ the size is read from the file at build time. An external URL or a
+// missing file simply gets no size tags.
+let imageSize: { width?: number; height?: number } = { width: 1200, height: 630 };
+if (post.data.image) {
+	imageSize = {};
+	if (post.data.image.startsWith('/') && !post.data.image.startsWith('//')) {
+		try {
+			const { width, height } = await sharp(join(process.cwd(), 'public', post.data.image)).metadata();
+			imageSize = { width, height };
+		} catch {
+			// Unreadable file: leave the size tags out rather than fail the build.
+		}
+	}
+}
 ---
 
 <BaseLayout
@@ -29,8 +47,8 @@ const { Content } = await render(post);
 	socialTitle={post.data.title}
 	image={post.data.image ?? `/og/${post.id}.png`}
 	imageAlt={post.data.image ? undefined : `${post.data.title} — blog post by Andrius Shiaulis`}
-	imageWidth={post.data.image ? undefined : 1200}
-	imageHeight={post.data.image ? undefined : 630}
+	imageWidth={imageSize.width}
+	imageHeight={imageSize.height}
 	type="article"
 	publishedTime={post.data.pubDate}
 	modifiedTime={post.data.updatedDate}

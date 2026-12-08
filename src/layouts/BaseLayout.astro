@@ -154,8 +154,13 @@ const structuredDataJSON = structuredData && JSON.stringify(structuredData).repl
 	{modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()}>}
 	{type === 'article' && <meta property="article:author" content={new URL('/about/', siteURL).href}>}
 
-	<!-- Twitter Card: X reads title, description and image from the og: tags above -->
+	<!-- Twitter Card: the same title, description and image as the og: tags above, stated explicitly
+	     because not every link-preview crawler falls back to og: -->
 	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content={ogTitle}>
+	<meta name="twitter:description" content={description}>
+	<meta name="twitter:image" content={imageURL}>
+	<meta name="twitter:image:alt" content={imageAlt}>
 	<meta name="twitter:site" content="@shiaulis">
 	<meta name="twitter:creator" content="@shiaulis">
 

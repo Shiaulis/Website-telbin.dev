@@ -78,7 +78,7 @@ pubDate: 2026-11-19
 updatedDate: 2026-11-21  # Optional: shown as "Updated" and used as the modified date
 draft: true              # Optional: visible in local dev, excluded from production builds
 tags: ["ai", "swift"]
-image: "/images/post.png" # Optional: overrides the generated /og/<slug>.png preview image
+image: "/images/post.png" # Optional: a 1200x630 file in public/ that overrides the generated /og/<slug>.png preview image (its size is read at build time)
 ---
 
 Post content here...
