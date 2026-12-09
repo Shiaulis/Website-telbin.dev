@@ -1,11 +1,13 @@
+// An artifact is one card under a project. With `url` the whole card links to that public page;
+// without it (internal work with nothing public to point to) the card is plain text.
 export interface WorkArtifact {
 	kind: string;
 	title: string;
-	url: string;
-	urlLabel: string;
+	url?: string;
+	urlLabel?: string;
 	description: string;
-	repoUrl: string;
-	repoLabel: string;
+	repoUrl?: string;
+	repoLabel?: string;
 }
 
 export interface WorkProject {
@@ -15,6 +17,8 @@ export interface WorkProject {
 	summary: string;
 	storyUrl?: string;
 	storyLabel?: string;
+	// Small print under the summary, e.g. a trademark notice for an employer's product.
+	note?: string;
 	coverImage: {
 		src: string;
 		alt: string;
@@ -81,6 +85,42 @@ export const workProjects: WorkProject[] = [
 					'Living brand and UI guide defining the warm Estonian evening palette, typography, weather symbols, and surface rules across iOS and web.',
 				repoUrl: 'https://github.com/Shiaulis/DesignBook-eestiilm',
 				repoLabel: 'Design book source on GitHub',
+			},
+		],
+	},
+	{
+		slug: 'pipedrive',
+		title: 'Pipedrive',
+		tags: 'iOS · Swift · Team Lead · AI Workflows',
+		summary:
+			"Eight years (2018–2026) on Pipedrive's native iOS app, the mobile side of the sales CRM, where teams manage deals, contacts, leads and activities on the go. I guided a 5-person engineering team, worked closely with designers and product managers on core features, modernized the app's foundations and brought AI agents into the team's daily work.",
+		storyUrl: 'https://apps.apple.com/app/id921456160',
+		storyLabel: 'See the app on the App Store',
+		note: 'Pipedrive is a trademark of Pipedrive OÜ. Screenshots are from the public iOS app.',
+		coverImage: {
+			src: '/images/work/pipedrive-cover.jpg',
+			alt: 'Two screens of the Pipedrive iOS app, the Focus schedule and the More menu, on a dark green background',
+			width: 2400,
+			height: 1350,
+		},
+		artifacts: [
+			{
+				kind: 'Engineering',
+				title: 'Features & Foundations',
+				description:
+					'Built global search across deals, contacts, leads and activities that stays fast online and keeps working offline, plus lead tracking in the leads inbox. Rewrote the local data storage layer and the synchronization engine to modern standards, so the app works offline and syncs changes reliably once back online.',
+			},
+			{
+				kind: 'AI Workflows',
+				title: 'AI Agents for the Team',
+				description:
+					'Explored AI tools and brought them into the team\'s daily work. Wrote clear agent instructions and reusable skills, reorganized the project structure and set up automated checks, so both AI assistants and teammates from other areas could make changes safely.',
+			},
+			{
+				kind: 'People',
+				title: 'Advising & Mentoring',
+				description:
+					'Acted as the team\'s go-to advisor for architectural decisions, helping teammates design solutions and review plans. Ran 30+ technical interviews, created an internship course from scratch and mentored an intern into a full-time engineer.',
 			},
 		],
 	},

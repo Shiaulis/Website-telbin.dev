@@ -1459,6 +1459,12 @@ nav .nav-link:focus-visible {
     max-width: 74ch;
 }
 
+.work-project-note {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted-text-color);
+}
+
 .work-project-story a {
     display: inline-flex;
     align-items: center;

@@ -9,7 +9,7 @@ import '../styles/global.css';
 
 <BaseLayout
 	title="My Work | Andrius Shiaulis"
-	description="Products, design systems, and experiments built by Andrius Shiaulis—including the Eesti Ilm iOS weather app, website, and Loojang design book."
+	description="Products, design systems, and experiments built by Andrius Shiaulis—including the Eesti Ilm iOS weather app and eight years on the Pipedrive CRM iOS app."
 >
 	<Navigation />
 	<main id="main" class="work-page">
@@ -65,9 +65,14 @@ import '../styles/global.css';
 						<p class="work-project-summary">{project.summary}</p>
 						{project.storyUrl && project.storyLabel && (
 							<p class="work-project-story">
-								<a href={project.storyUrl}>{project.storyLabel} →</a>
+								{project.storyUrl.startsWith('http') ? (
+									<a href={project.storyUrl} target="_blank" rel="noopener noreferrer">{project.storyLabel} →</a>
+								) : (
+									<a href={project.storyUrl}>{project.storyLabel} →</a>
+								)}
 							</p>
 						)}
+						{project.note && <p class="work-project-note">{project.note}</p>}
 					</div>
 
 					<div class="work-artifacts-grid">
@@ -76,32 +81,40 @@ import '../styles/global.css';
 								<header class="work-artifact-header">
 									<span class="card-meta">{artifact.kind}</span>
 									<h3>
-										<a
-											href={artifact.url}
-											target="_blank"
-											rel="noopener noreferrer"
-											class="card-link"
-										>
-											<span>{artifact.title}</span>
-											<Icon name="external-link" class="work-link-icon" />
-										</a>
+										{artifact.url ? (
+											<a
+												href={artifact.url}
+												target="_blank"
+												rel="noopener noreferrer"
+												class="card-link"
+											>
+												<span>{artifact.title}</span>
+												<Icon name="external-link" class="work-link-icon" />
+											</a>
+										) : (
+											artifact.title
+										)}
 									</h3>
 								</header>
 
 								<p class="work-artifact-desc">{artifact.description}</p>
 
-								<footer class="work-artifact-footer">
-									<span class="work-artifact-host">{artifact.urlLabel}</span>
-									<a
-										href={artifact.repoUrl}
-										target="_blank"
-										rel="noopener noreferrer"
-										class="work-repo-link"
-									>
-										<span>{artifact.repoLabel}</span>
-										<Icon name="external-link" class="work-link-icon" />
-									</a>
-								</footer>
+								{(artifact.urlLabel || artifact.repoUrl) && (
+									<footer class="work-artifact-footer">
+										{artifact.urlLabel && <span class="work-artifact-host">{artifact.urlLabel}</span>}
+										{artifact.repoUrl && (
+											<a
+												href={artifact.repoUrl}
+												target="_blank"
+												rel="noopener noreferrer"
+												class="work-repo-link"
+											>
+												<span>{artifact.repoLabel}</span>
+												<Icon name="external-link" class="work-link-icon" />
+											</a>
+										)}
+									</footer>
+								)}
 							</article>
 						))}
 					</div>

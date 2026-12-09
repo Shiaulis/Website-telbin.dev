@@ -6,7 +6,7 @@
 
 - [Home](https://telbin.dev/): Who Andrius is and how he helps teams.
 - [About](https://telbin.dev/about/): Background, experience and focus areas.
-- [Work](https://telbin.dev/work/): Projects Andrius has shipped, including the Eesti Ilm iOS app, its website and the Loojang design book.
+- [Work](https://telbin.dev/work/): Projects Andrius has shipped, including the Eesti Ilm iOS app, its website and design book, and eight years on the Pipedrive CRM iOS app.
 - [Blog](https://telbin.dev/blog/): Posts on AI-assisted software development and shipping products.
 - [RSS feed](https://telbin.dev/rss.xml): Full-text feed of all posts.
 

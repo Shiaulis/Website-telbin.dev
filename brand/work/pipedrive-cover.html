@@ -1,0 +1,58 @@
+<!doctype html>
+<!--
+  Source for public/images/work/pipedrive-cover.jpg (Work page cover, 1200x675, exported at 2x = 2400x1350).
+  Uses the Plus Jakarta Sans files from node_modules, so run `npm ci` first. Render from the repo root:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --allow-file-access-from-files --force-device-scale-factor=2 --window-size=1200,675 --screenshot="$PWD/brand/work/pipedrive-cover.png" "file://$PWD/brand/work/pipedrive-cover.html"
+  then convert to JPG: sips -s format jpeg -s formatOptions 85 brand/work/pipedrive-cover.png --out public/images/work/pipedrive-cover.jpg
+  Screenshots are your own, from the shipping app; replace pipedrive-focus.jpg / pipedrive-more.jpg with full-resolution ones for a sharper export.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("../../node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2") format("woff2");
+    font-weight: 700;
+  }
+  @font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("../../node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-500-normal.woff2") format("woff2");
+    font-weight: 500;
+  }
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 1200px; height: 675px; overflow: hidden; position: relative;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    color: #F4F6F2;
+    background:
+      radial-gradient(520px 420px at 78% 42%, rgba(120, 190, 140, 0.35), transparent 70%),
+      linear-gradient(160deg, #123A2B 0%, #0E2A21 55%, #0A1C17 100%);
+  }
+  .title {
+    position: absolute; left: 110px; top: 50%; transform: translateY(-50%);
+  }
+  .title h1 { margin: 0; font-size: 84px; font-weight: 700; letter-spacing: -0.025em; line-height: 1; }
+  .title p { margin: 18px 0 0; font-size: 26px; font-weight: 500; color: rgba(244, 246, 242, 0.72); letter-spacing: -0.005em; }
+  .phones { position: absolute; right: 120px; top: 0; bottom: 0; display: flex; align-items: center; gap: 36px; }
+  .phone {
+    width: 212px; padding: 9px; border-radius: 40px;
+    background: #15171a;
+    box-shadow: 0 0 0 1.5px rgba(255,255,255,.08), 0 30px 60px rgba(0, 0, 0, 0.45);
+  }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 31px; }
+  .phone.lower { transform: translateY(44px); }
+  .phone.upper { transform: translateY(-44px); }
+</style>
+</head>
+<body>
+  <div class="title">
+    <h1>Pipedrive</h1>
+    <p>Sales CRM for iOS</p>
+  </div>
+  <div class="phones">
+    <div class="phone upper"><img src="pipedrive-focus.jpg" alt=""></div>
+    <div class="phone lower"><img src="pipedrive-more.jpg" alt=""></div>
+  </div>
+</body>
+</html>
