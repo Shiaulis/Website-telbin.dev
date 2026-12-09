@@ -46,8 +46,9 @@ Built with [Astro](https://astro.build/) as a fast, zero-JavaScript-framework st
 
 ## Project Structure
 
-- `src/pages/` — file-based routes (home, about, blog, RSS feed, social preview images, 404)
+- `src/pages/` — file-based routes (home, about, work, blog, RSS feed, social preview images, 404)
 - `src/components/` and `src/layouts/` — UI sections and the shared HTML head (SEO, Open Graph, JSON-LD)
+- `src/data/` — About page experience data (`experience.ts`) and portfolio projects for the Work page (`work.ts`)
 - `src/content/blog/` — Markdown blog posts
 - `public/` — files served as-is (`.htaccess`, favicons, `robots.txt` with Content-Signal AI preferences, `llms.txt`; add new posts to `llms.txt`)
 - `brand/` — Waypoint logo SVGs and banners (see [`BRAND.md`](BRAND.md))

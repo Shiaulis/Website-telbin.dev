@@ -23,11 +23,12 @@ There is no test suite or linter. `npm run verify` (check, then build) is the ga
 
 - `sitemap-lastmod.mjs`: deterministic sitemap `<lastmod>` dates (front matter or Git commit day); CI and deploy check out full history for it.
 - `astro.config.mjs`: site URL, self-hosted fonts (Astro Fonts API), CSP directives, sitemap.
-- `src/pages/`: routes. `index`, `about`, `404`, `blog/index`, `blog/[...slug]`, `rss.xml.ts` (full-text feed), `og/[...slug].png.ts` (per-post social image, rendered with satori + sharp).
+- `src/pages/`: routes. `index`, `about`, `work`, `404`, `blog/index`, `blog/[...slug]`, `rss.xml.ts` (full-text feed), `og/[...slug].png.ts` (per-post social image, rendered with satori + sharp).
 - `src/layouts/BaseLayout.astro`: the shared `<head>`, with SEO, Open Graph/Twitter tags, canonical URL and JSON-LD.
 - `src/components/`: page sections and `Icon.astro` (inline SVG icons). `Navigation.astro` holds the site's only client script (contact popover).
 - `src/content/blog/*.md`: blog posts. Schema in `src/content.config.ts`.
 - `src/data/experience.ts`: CV and experience data for the About page.
+- `src/data/work.ts`: portfolio projects for the Work page (`/work/`) and the homepage "Selected Work" teaser, which shows the first project.
 - `src/styles/global.css`: all styles and the color tokens (light and dark through `prefers-color-scheme`).
 - `src/assets/`: images processed by `astro:assets`.
 - `public/`: copied as-is. `.htaccess` holds redirects (`www` to apex, `/call`), security headers, part of the CSP and cache rules.

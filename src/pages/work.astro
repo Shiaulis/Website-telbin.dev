@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { workProjects } from '../data/work';
+import '../styles/global.css';
+---
+
+<BaseLayout
+	title="My Work | Andrius Shiaulis"
+	description="Products, design systems, and experiments built by Andrius Shiaulis—including the Eesti Ilm iOS weather app, website, and Loojang design book."
+>
+	<Navigation />
+	<main id="main" class="work-page">
+		<section class="work-intro-section">
+			<h1 class="work-title">My Work</h1>
+			<p class="work-intro">Things I've built in the past and what I'm actively working on right now.</p>
+		</section>
+
+		<section class="work-projects-section">
+			{workProjects.map((project, index) => (
+				<article id={project.slug} class="work-project">
+					{project.secondaryImage ? (
+						<div class="work-media-pair">
+							<img
+								src={project.coverImage.src}
+								alt={project.coverImage.alt}
+								width={project.coverImage.width}
+								height={project.coverImage.height}
+								fetchpriority={index === 0 ? 'high' : undefined}
+								loading={index === 0 ? undefined : 'lazy'}
+								decoding="async"
+								class="work-media-primary"
+							/>
+							<img
+								src={project.secondaryImage.src}
+								alt={project.secondaryImage.alt}
+								width={project.secondaryImage.width}
+								height={project.secondaryImage.height}
+								loading={index === 0 ? undefined : 'lazy'}
+								decoding="async"
+								class="work-media-secondary"
+							/>
+						</div>
+					) : (
+						<img
+							src={project.coverImage.src}
+							alt={project.coverImage.alt}
+							width={project.coverImage.width}
+							height={project.coverImage.height}
+							fetchpriority={index === 0 ? 'high' : undefined}
+							loading={index === 0 ? undefined : 'lazy'}
+							decoding="async"
+							class="work-media-single"
+						/>
+					)}
+
+					<header class="work-project-header">
+						<h2>{project.title}</h2>
+						<span class="card-meta">{project.tags}</span>
+					</header>
+
+					<div class="work-project-body">
+						<p class="work-project-summary">{project.summary}</p>
+						{project.storyUrl && project.storyLabel && (
+							<p class="work-project-story">
+								<a href={project.storyUrl}>{project.storyLabel} →</a>
+							</p>
+						)}
+					</div>
+
+					<div class="work-artifacts-grid">
+						{project.artifacts.map((artifact) => (
+							<article class="work-artifact-card">
+								<header class="work-artifact-header">
+									<span class="card-meta">{artifact.kind}</span>
+									<h3>
+										<a
+											href={artifact.url}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="card-link"
+										>
+											<span>{artifact.title}</span>
+											<Icon name="external-link" class="work-link-icon" />
+										</a>
+									</h3>
+								</header>
+
+								<p class="work-artifact-desc">{artifact.description}</p>
+
+								<footer class="work-artifact-footer">
+									<span class="work-artifact-host">{artifact.urlLabel}</span>
+									<a
+										href={artifact.repoUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="work-repo-link"
+									>
+										<span>{artifact.repoLabel}</span>
+										<Icon name="external-link" class="work-link-icon" />
+									</a>
+								</footer>
+							</article>
+						))}
+					</div>
+				</article>
+			))}
+		</section>
+
+		<section class="work-cta-section">
+			<div class="work-cta-box">
+				<p class="work-cta-text">
+					Want to ship an iOS product or bring practical AI workflows into your team?
+				</p>
+				<div class="work-cta-actions">
+					<a href="https://fantastical.app/shiaulis/intro-call" class="primary-pill">Book a free 30-min call</a>
+					<a href="mailto:andrius@telbin.dev" class="secondary-pill" data-contact-link>Get in touch</a>
+				</div>
+			</div>
+		</section>
+	</main>
+	<Footer />
+</BaseLayout>

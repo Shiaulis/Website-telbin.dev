@@ -1,0 +1,61 @@
+---
+import Icon from './Icon.astro';
+import { workProjects } from '../data/work';
+
+const featured = workProjects[0];
+const quickLinks = [
+	{ label: 'App Store', url: featured.artifacts[0].url },
+	{ label: 'eestiilm.app', url: featured.artifacts[1].url },
+	{ label: 'Loojang Design Book', url: featured.artifacts[2].url },
+];
+---
+
+<section class="work-teaser-section">
+	<div class="work-teaser-header">
+		<span class="section-eyebrow">Selected Work</span>
+		<h2>Recent things I've shipped</h2>
+	</div>
+
+	<article class="work-teaser-card">
+		<img
+			src={featured.coverImage.src}
+			alt={featured.coverImage.alt}
+			width={featured.coverImage.width}
+			height={featured.coverImage.height}
+			loading="lazy"
+			decoding="async"
+		/>
+
+		<header class="work-teaser-top">
+			<h3>
+				<a href={`/work/#${featured.slug}`} class="card-link">{featured.title}</a>
+			</h3>
+			<span class="card-meta">{featured.tags}</span>
+		</header>
+
+		<p class="work-teaser-summary">{featured.summary}</p>
+
+		<footer class="work-teaser-footer">
+			<ul class="work-teaser-links" role="list">
+				{quickLinks.map((item) => (
+					<li>
+						<a
+							href={item.url}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="work-mini-link"
+						>
+							<span>{item.label}</span>
+							<Icon name="external-link" />
+						</a>
+					</li>
+				))}
+			</ul>
+			<span class="work-teaser-more" aria-hidden="true">See details →</span>
+		</footer>
+	</article>
+
+	<div class="work-teaser-cta">
+		<a href="/work/" class="secondary-pill">Explore my work →</a>
+	</div>
+</section>
