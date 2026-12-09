@@ -1,28 +1,37 @@
 ---
-const services = [
+const aiServices = [
 	{
-		tag: "AI Workflows & Daily Routines",
-		audience: "For Teams & Individuals",
-		title: "Introduce practical AI into your company or personal workflow.",
-		details: "Set up AI-assisted engineering workflows, custom agent instructions, reusable skills, and AI-powered personal knowledge systems (like Obsidian) that fit naturally into everyday work."
+		tag: 'Save time',
+		title: 'Hand routine tasks to AI',
+		details: "Together we find the repetitive tasks in your day, often ones you've stopped noticing, and set AI up to handle them."
 	},
 	{
-		tag: "System & Workflow Analysis",
-		audience: "Audits & Advisory",
-		title: "Analyze your current setup or system to find where AI actually helps.",
-		details: "Review your existing codebase, team processes, or daily tools, identify bottlenecks that benefit from AI or automation, and design a clear, safe setup you can trust."
+		tag: 'Save time',
+		title: 'Start what you keep postponing',
+		details: 'AI gives you a first draft, plan or prototype in minutes, and having something to build on makes the rest of the task easier to start.'
 	},
 	{
-		tag: "Software Development Mentoring",
-		audience: "1-on-1 & Team Training",
-		title: "Mentor people into software development and build strong foundations.",
-		details: "Help beginners and growing engineers master core development fundamentals, problem-solving, testing, and modern tooling through structured guidance and clear explanations."
+		tag: 'Better work',
+		title: 'Catch flaws early',
+		details: 'Use AI as a second pair of eyes that reviews your work for gaps, mistakes and weak spots before anyone else sees it.'
 	},
 	{
-		tag: "iOS App Development",
-		audience: "Product & Architecture",
-		title: "Build reliable iOS apps and modernize complex mobile codebases.",
-		details: "Take iOS products from early idea to App Store release, or untangle legacy Swift and Objective-C apps with modular architecture, offline sync, and rock-solid local storage."
+		tag: 'Better work',
+		title: 'Get better results with less effort',
+		details: 'Shape your AI setup around the way you already work, so tasks get done faster and turn out better.'
+	}
+];
+
+const buildServices = [
+	{
+		tag: 'Build',
+		title: 'Built for you',
+		details: 'Small tools, automations and websites made for your work, handed over ready to use, with everything you need to run them.'
+	},
+	{
+		tag: 'Learn',
+		title: 'Build it yourself',
+		details: 'Learn to make your own small tools and pages with AI, step by step, on a real task from your work.'
 	}
 ];
 ---
@@ -30,19 +39,36 @@ const services = [
 <section id="how-i-help" class="help-section">
 	<div class="help-header">
 		<span class="section-eyebrow">How I can help</span>
-		<h2>Practical ways we can work together</h2>
+		<h2>Ways AI can make your everyday work easier</h2>
 	</div>
 
-	<div class="capability-grid">
-		{services.map((item) => (
+	<div class="capability-grid capability-grid--grouped">
+		{aiServices.map((item) => (
 			<article class="capability-card">
 				<div class="card-top">
 					<span class="card-tag">{item.tag}</span>
-					<span class="card-meta">{item.audience}</span>
 				</div>
 				<h3 class="card-outcome">{item.title}</h3>
 				<div class="card-help">
-					<span class="help-label">What this includes:</span>
+					<p>{item.details}</p>
+				</div>
+			</article>
+		))}
+	</div>
+
+	<div class="help-header help-subheader">
+		<h3>Need a tool or a website?</h3>
+		<p>I can build it for you, or show you how to build it yourself with AI.</p>
+	</div>
+
+	<div class="capability-grid">
+		{buildServices.map((item) => (
+			<article class="capability-card">
+				<div class="card-top">
+					<span class="card-tag">{item.tag}</span>
+				</div>
+				<h4 class="card-outcome">{item.title}</h4>
+				<div class="card-help">
 					<p>{item.details}</p>
 				</div>
 			</article>
