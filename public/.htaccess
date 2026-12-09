@@ -23,7 +23,7 @@ ErrorDocument 404 /404.html
   # as a <meta> tag on every page; see security.csp in astro.config.mjs. Browsers enforce both.
   # Never add default-src, script-src or style-src here: a header can't carry the per-build hashes,
   # so it would block the site's inline scripts and styles.
-  Header always set Content-Security-Policy "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+  Header always set Content-Security-Policy "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
 
   # Discovery hints for crawlers and agents (RFC 8288 Link header), homepage only.
   <If "%{REQUEST_URI} == '/'">

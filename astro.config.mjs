@@ -53,9 +53,10 @@ export default defineConfig({
 		},
 	],
 	// Content-Security-Policy: Astro adds a <meta> CSP to every page with sha256 hashes of its own
-	// inline scripts and styles (computed at build time, so they never go stale). The directives
-	// that don't depend on hashes and must cover the whole response (frame-ancestors can't go in a
-	// <meta> tag at all) are sent as a second policy header from public/.htaccess.
+	// inline scripts and styles (computed at build time, so they never go stale). Directives that
+	// don't depend on hashes (frame-ancestors, upgrade-insecure-requests, etc.) are sent as a second
+	// policy header from public/.htaccess — keeping upgrade-insecure-requests out of the <meta> tag
+	// also lets Safari load `astro preview` over http://localhost without upgrading assets to https.
 	security: {
 		csp: {
 			directives: [
@@ -63,7 +64,6 @@ export default defineConfig({
 				"img-src 'self'",
 				"font-src 'self'",
 				"connect-src 'self'",
-				'upgrade-insecure-requests',
 			],
 		},
 	},
