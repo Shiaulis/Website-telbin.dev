@@ -5,7 +5,7 @@
 ![Waypoint in light mode](brand/waypoint-light.svg)
 ![Waypoint in dark mode](brand/waypoint-dark.svg)
 
-[Adaptive SVG](brand/waypoint.svg) · [Light SVG](brand/waypoint-light.svg) · [Dark SVG](brand/waypoint-dark.svg) · [LinkedIn Banner PNG](brand/linkedin-banner.png) · [LinkedIn Banner SVG](brand/linkedin-banner.svg)
+[Adaptive SVG](brand/waypoint.svg) · [Light SVG](brand/waypoint-light.svg) · [Dark SVG](brand/waypoint-dark.svg) · [LinkedIn Banner PNG](brand/linkedin-banner.png) · [LinkedIn Banner SVG](brand/linkedin-banner.svg) · [Substack Email Banner PNG](brand/substack-email-banner.png)
 
 - **Website header:** Lowercase wordmark `telbin.dev` in **Plus Jakarta Sans** (`700` weight). Color the period with the sage/lime brand accent and keep letters neutral. Omit the Waypoint icon so the accent isn't doubled.
 - **Favicon:** Use [brand/waypoint.svg](brand/waypoint.svg) on its own (`16 units = 1 px` on the `256×256` grid, keeping a crisp `1 px` gap between the **T** and the dot at `16 px`).
