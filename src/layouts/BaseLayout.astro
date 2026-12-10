@@ -2,8 +2,9 @@
 import { Font, getImage } from 'astro:assets';
 import ogBanner from '../assets/og-banner.png';
 import authorPhoto from '../assets/author-photo.jpg';
+import { profile } from '../data/profile';
 
-const DEFAULT_DESCRIPTION = 'Senior Software Engineer and Technical Advisor, 11+ years (Pipedrive, Readdle). I help teams bring practical AI workflows into daily work.';
+const DEFAULT_DESCRIPTION = `${profile.jobTitle} ${profile.tagline}. Software engineer for 11+ years (Pipedrive, Readdle).`;
 
 interface Props {
 	title?: string;
@@ -22,7 +23,7 @@ interface Props {
 }
 
 const {
-	title = "Andrius Shiaulis | Senior Software Engineer & AI Workflow Advisor",
+	title = `${profile.name} | ${profile.jobTitle}`,
 	description = DEFAULT_DESCRIPTION,
 	socialTitle,
 	image,
@@ -47,7 +48,7 @@ const imageURL = new URL(image ?? defaultImage!.src, siteURL);
 const ogTitle = socialTitle ?? title;
 const imageAlt = imageAltProp ?? (image
 	? ogTitle
-	: "Andrius Shiaulis — Senior Software Engineer & AI Workflow Advisor, telbin.dev");
+	: `${profile.name}, telbin.dev`);
 const ogImageWidth = image ? imageWidth : 1200;
 const ogImageHeight = image ? imageHeight : 630;
 
@@ -57,9 +58,9 @@ const personImage = await getImage({ src: authorPhoto, width: 512, height: 512, 
 const person = {
 	'@type': 'Person',
 	'@id': `${homeURL}#person`,
-	name: 'Andrius Shiaulis',
+	name: profile.name,
 	url: homeURL,
-	jobTitle: 'Senior Software Engineer & AI Workflow Advisor',
+	jobTitle: profile.jobTitle,
 	description: DEFAULT_DESCRIPTION,
 	image: new URL(personImage.src, siteURL).href,
 	knowsAbout: [

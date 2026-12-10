@@ -1,6 +1,6 @@
 # telbin.dev
 
-> Personal website and blog of Andrius Shiaulis, a Senior Software Engineer and Technical Advisor based in Tallinn, Estonia, with 11+ years of experience (Pipedrive, Readdle). He helps teams bring practical AI workflows into daily work.
+> Personal website and blog of Andrius Shiaulis, an AI Adoption Consultant based in Tallinn, Estonia, helping people and businesses find work they can delegate to AI. Software engineer for 11+ years (Pipedrive, Readdle).
 
 ## Pages
 

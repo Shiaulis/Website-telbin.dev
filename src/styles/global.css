@@ -6,8 +6,6 @@
     --link-color: var(--brand-accent);
     --background-color: #EEEFF1;
     --surface-color: #E4E6EA;
-    --card-bg-color: #1A1C20;
-    --card-text-color: #EEEFF1;
     --border-color: #D5D8DF;
     --font-sans: var(--font-jakarta);
     --font-serif: var(--font-source-serif);
@@ -21,8 +19,6 @@
         --muted-text-color: #9aa0a8;
         --background-color: #1A1C20;
         --surface-color: #23262C;
-        --card-bg-color: #23262C;
-        --card-text-color: #EEEFF1;
         --border-color: #2c2f36;
         --brand-accent: #CBD689;
         --link-color: var(--brand-accent);
@@ -392,18 +388,36 @@ nav .nav-right {
 }
 
 .hero-statement {
-    font-size: clamp(32px, 5.2vw, 60px);
-    font-weight: 600;
-    line-height: 1.14;
-    letter-spacing: -0.025em;
-    color: var(--muted-text-color);
     max-width: 860px;
     margin: 4px 0;
     text-wrap: balance;
 }
 
-.hero-statement .highlight {
+.hero-title {
+    display: block;
+    font-size: clamp(36px, 5.6vw, 64px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    /* A little extra space between words keeps "AI Adoption" from reading as one word. */
+    word-spacing: 0.1em;
     color: var(--text-color);
+}
+
+.hero-title-accent {
+    color: var(--brand-accent);
+}
+
+.hero-tagline {
+    display: block;
+    max-width: 640px;
+    margin: 8px auto 0;
+    font-size: clamp(20px, 2.6vw, 30px);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--muted-text-color);
+    text-wrap: balance;
 }
 
 .hero-sub {
@@ -411,14 +425,6 @@ nav .nav-right {
     font-size: 13px;
     color: var(--muted-text-color);
     margin-top: 4px;
-}
-
-.hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 12px;
 }
 
 .primary-pill,
@@ -453,7 +459,7 @@ nav .nav-right {
     transform: translateY(-1px);
 }
 
-/* Section 1.5: How I Can Help (Outcome Cards + Personal Closer) */
+/* Section 1.5: How I Can Help (core message) */
 .help-section {
     padding: 20px 40px 96px;
     max-width: 980px;
@@ -462,7 +468,7 @@ nav .nav-right {
 
 .help-header {
     text-align: center;
-    margin-bottom: 44px;
+    margin-bottom: 20px;
 }
 
 .section-eyebrow {
@@ -488,101 +494,9 @@ nav .nav-right {
     color: var(--text-color);
 }
 
-.capability-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-    margin-bottom: 80px;
-}
-
-.capability-card {
-    background-color: var(--surface-color);
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 20px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.capability-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
-}
-
-.card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.card-tag {
-    font-size: 12px;
-    font-weight: 600;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background-color: var(--background-color);
-    color: var(--text-color);
-    border: 1px solid var(--border-color);
-}
-
 .card-meta {
     font-family: var(--font-mono);
     font-size: 11px;
-    color: var(--muted-text-color);
-}
-
-.card-outcome {
-    font-size: 19px;
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: -0.01em;
-    color: var(--text-color);
-}
-
-.card-help {
-    background-color: var(--card-bg-color);
-    color: var(--card-text-color);
-    padding: 16px 18px;
-    border-radius: 14px;
-    font-size: 14px;
-    line-height: 1.55;
-}
-
-.card-help .help-label {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #CBD689;
-    margin-bottom: 4px;
-}
-
-.capability-grid--grouped {
-    margin-bottom: 56px;
-}
-
-.help-subheader {
-    margin-bottom: 28px;
-}
-
-.help-subheader h3 {
-    font-size: clamp(19px, 2.4vw, 24px);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--text-color);
-}
-
-.help-subheader p {
-    margin-top: 6px;
-    font-size: 15px;
-    line-height: 1.55;
     color: var(--muted-text-color);
 }
 
@@ -614,20 +528,39 @@ nav .nav-right {
 }
 
 @media (max-width: 850px) {
-    .capability-grid {
-        grid-template-columns: 1fr;
-    }
-
     .closer-main {
         flex-direction: column;
         text-align: center;
     }
 }
 
-.help-footer-cta {
+.help-core {
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.help-core p {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--muted-text-color);
+    text-wrap: pretty;
+}
+
+.help-core p + p {
+    margin-top: 12px;
+}
+
+.help-core-actions {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    margin-top: 8px;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.help-core-actions--more {
+    margin-top: 12px;
 }
 
 /* About Page */

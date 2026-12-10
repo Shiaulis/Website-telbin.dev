@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import satori from 'satori';
 import sharp from 'sharp';
+import { profile } from '../../data/profile';
 
 // Builds a 1200x630 social preview image for every blog post at build time.
 // Output: /og/<post-slug>.png (referenced from the post's og:image tag).
@@ -87,8 +88,8 @@ export const GET: APIRoute = async ({ props }) => {
 			// Small text is sized to stay readable when platforms shrink the card to ~400px wide in feeds.
 			h('div', { display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }, [
 				h('div', { display: 'flex', flexDirection: 'column', gap: 6 }, [
-					h('div', { display: 'flex', fontSize: 42, fontWeight: 700, color: colors.accent }, 'Andrius Shiaulis'),
-					h('div', { display: 'flex', fontSize: 32, fontWeight: 500, color: colors.muted }, 'Senior Software Engineer & AI Workflow Advisor'),
+					h('div', { display: 'flex', fontSize: 42, fontWeight: 700, color: colors.accent }, profile.name),
+					h('div', { display: 'flex', fontSize: 32, fontWeight: 500, color: colors.muted }, profile.jobTitle),
 				]),
 				h('div', { display: 'flex', fontSize: 32, fontWeight: 500, color: colors.muted }, date),
 			]),

@@ -10,7 +10,7 @@
   <h1>telbin.dev</h1>
 
   <p>
-    Personal website, portfolio, and blog of <strong>Andrius Shiaulis</strong> — Senior Software Engineer &amp; AI Workflow Advisor.
+    Personal website, portfolio, and blog of <strong>Andrius Shiaulis</strong> — AI Adoption Consultant.
   </p>
 
   <p>
@@ -48,7 +48,7 @@ Built with [Astro](https://astro.build/) as a fast, zero-JavaScript-framework st
 
 - `src/pages/` — file-based routes (home, about, work, blog, RSS feed, social preview images, 404)
 - `src/components/` and `src/layouts/` — UI sections and the shared HTML head (SEO, Open Graph, JSON-LD)
-- `src/data/` — About page experience data (`experience.ts`) and portfolio projects for the Work page (`work.ts`)
+- `src/data/` — name, job title and tagline used across the site and link previews (`profile.ts`), About page experience data (`experience.ts`) and portfolio projects for the Work page (`work.ts`)
 - `src/content/blog/` — Markdown blog posts
 - `public/` — files served as-is (`.htaccess`, favicons, `robots.txt` with Content-Signal AI preferences, `llms.txt`; add new posts to `llms.txt`)
 - `brand/` — Waypoint logo SVGs and banners (see [`BRAND.md`](BRAND.md))

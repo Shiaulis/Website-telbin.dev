@@ -27,6 +27,7 @@ There is no test suite or linter. `npm run verify` (check, then build) is the ga
 - `src/layouts/BaseLayout.astro`: the shared `<head>`, with SEO, Open Graph/Twitter tags, canonical URL and JSON-LD.
 - `src/components/`: page sections and `Icon.astro` (inline SVG icons). `Navigation.astro` holds the site's only client script (contact popover).
 - `src/content/blog/*.md`: blog posts. Schema in `src/content.config.ts`.
+- `src/data/profile.ts`: name, job title and tagline, the one place they are set. The homepage hero, About page, page metadata, JSON-LD and link preview cards read them. `public/llms.txt` and `README.md` repeat them by hand.
 - `src/data/experience.ts`: CV and experience data for the About page.
 - `src/data/work.ts`: portfolio projects for the Work page (`/work/`) and the homepage "Selected Work" teaser, which shows the first project.
 - `src/styles/global.css`: all styles and the color tokens (light and dark through `prefers-color-scheme`).

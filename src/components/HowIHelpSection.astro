@@ -1,81 +1,19 @@
----
-const aiServices = [
-	{
-		tag: 'Save time',
-		title: 'Hand routine tasks to AI',
-		details: "Together we find the repetitive tasks in your day, often ones you've stopped noticing, and set AI up to handle them."
-	},
-	{
-		tag: 'Save time',
-		title: 'Start what you keep postponing',
-		details: 'AI gives you a first draft, plan or prototype in minutes, and having something to build on makes the rest of the task easier to start.'
-	},
-	{
-		tag: 'Better work',
-		title: 'Catch flaws early',
-		details: 'Use AI as a second pair of eyes that reviews your work for gaps, mistakes and weak spots before anyone else sees it.'
-	},
-	{
-		tag: 'Better work',
-		title: 'Get better results with less effort',
-		details: 'Shape your AI setup around the way you already work, so tasks get done faster and turn out better.'
-	}
-];
-
-const buildServices = [
-	{
-		tag: 'Build',
-		title: 'Built for you',
-		details: 'Small tools, automations and websites made for your work, handed over ready to use, with everything you need to run them.'
-	},
-	{
-		tag: 'Learn',
-		title: 'Build it yourself',
-		details: 'Learn to make your own small tools and pages with AI, step by step, on a real task from your work.'
-	}
-];
----
-
 <section id="how-i-help" class="help-section">
 	<div class="help-header">
-		<span class="section-eyebrow">How I can help</span>
-		<h2>Ways AI can make your everyday work easier</h2>
+		<h2>Tried AI and weren't impressed?</h2>
 	</div>
 
-	<div class="capability-grid capability-grid--grouped">
-		{aiServices.map((item) => (
-			<article class="capability-card">
-				<div class="card-top">
-					<span class="card-tag">{item.tag}</span>
-				</div>
-				<h3 class="card-outcome">{item.title}</h3>
-				<div class="card-help">
-					<p>{item.details}</p>
-				</div>
-			</article>
-		))}
-	</div>
-
-	<div class="help-header help-subheader">
-		<h3>Need a tool or a website?</h3>
-		<p>I can build it for you, or show you how to build it yourself with AI.</p>
-	</div>
-
-	<div class="capability-grid">
-		{buildServices.map((item) => (
-			<article class="capability-card">
-				<div class="card-top">
-					<span class="card-tag">{item.tag}</span>
-				</div>
-				<h4 class="card-outcome">{item.title}</h4>
-				<div class="card-help">
-					<p>{item.details}</p>
-				</div>
-			</article>
-		))}
-	</div>
-
-	<div class="help-footer-cta">
-		<a href="/about/" class="secondary-pill">More about me &amp; my background →</a>
+	<div class="help-core">
+		<p>Maybe you installed ChatGPT, Claude or Gemini, used it a couple of times for your work or business, and came away skeptical. I understand. A couple of years ago, the first results I got from AI agents left me skeptical too.</p>
+		<p>Since then I've spent two years learning how these tools work, how to steer them and which techniques actually help day to day. I'd love to pass that on, but first I need to get to know you.</p>
+		<p>What routines fill your week? Which everyday task annoys you most? Is there something you've put off for weeks because you don't know where to start?</p>
+		<p>Let's talk about how I can help and what we can improve.</p>
+		<div class="help-core-actions">
+			<a href="https://fantastical.app/shiaulis/intro-call" class="primary-pill">Book a free 30-min call</a>
+			<a href="mailto:andrius@telbin.dev" class="secondary-pill" data-contact-link>Get in touch</a>
+		</div>
+		<div class="help-core-actions help-core-actions--more">
+			<a href="/about/" class="secondary-pill">More about me &amp; my background →</a>
+		</div>
 	</div>
 </section>

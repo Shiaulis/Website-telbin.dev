@@ -4,12 +4,13 @@ import Navigation from '../components/Navigation.astro';
 import ExperienceSection from '../components/ExperienceSection.astro';
 import Footer from '../components/Footer.astro';
 import { competencies } from '../data/experience';
+import { profile } from '../data/profile';
 import '../styles/global.css';
 ---
 
 <BaseLayout
-	title="About | Andrius Shiaulis"
-	description="Senior Software Engineer and Technical Advisor with 11+ years in tech (Pipedrive, Readdle) and an earlier background in operations management."
+	title={`About | ${profile.name}`}
+	description={`${profile.jobTitle} and software engineer with 11+ years in tech (Pipedrive, Readdle) and an earlier background in operations management.`}
 >
 	<Navigation />
 	<main id="main" class="about-page">
@@ -18,9 +19,9 @@ import '../styles/global.css';
 				<div class="closer-main">
 					<div class="closer-text">
 						<span class="section-eyebrow">About Me</span>
-						<h1 class="about-title">Senior Software Engineer &amp; AI Workflow Advisor</h1>
+						<h1 class="about-title">{profile.jobTitle}</h1>
 						<p class="closer-bio">
-							I'm a Senior Software Engineer and Technical Advisor with 11+ years in tech (Pipedrive, Readdle) and an earlier background in operations management. Throughout my career, I've loved two things most: diving deep into complex systems to make them simple and reliable, and constantly learning new tools so I can share them with the people around me.
+							I've spent 11+ years in tech as a software engineer (Pipedrive, Readdle), after an earlier background in operations management. Throughout my career, I've loved two things most: diving deep into complex systems to make them simple and reliable, and constantly learning new tools so I can share them with the people around me.
 						</p>
 						<p class="closer-bio">
 							Today, I focus on helping individuals and teams bring practical AI tools, custom agent workflows, and better habits into their everyday work.
