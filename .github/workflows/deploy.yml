@@ -33,6 +33,22 @@ jobs:
 
       - run: npm run verify
 
+      # A second site (private repo Shiaulis/nkk-onboarding) is served at /nkk-onboarding/. Building it
+      # here keeps the server's SSH secrets in this repo only. Run this workflow after a change there.
+      # NKK_ONBOARDING_READ_TOKEN is a fine-grained token with read-only Contents access to that repo.
+      - name: Check out nkk-onboarding
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Shiaulis/nkk-onboarding
+          path: _nkk-onboarding
+          token: ${{ secrets.NKK_ONBOARDING_READ_TOKEN }}
+          persist-credentials: false
+      - name: Build nkk-onboarding into dist/nkk-onboarding/
+        run: |
+          (cd _nkk-onboarding && npm ci && npm run verify)
+          mkdir -p dist/nkk-onboarding
+          cp -R _nkk-onboarding/dist/. dist/nkk-onboarding/
+
       # -c compares checksums (Astro rewrites every mtime), --delete removes stale files,
       # and .well-known/ is excluded so SSL/ACME files on the server are never deleted.
       - name: Upload dist/ with rsync over SSH
