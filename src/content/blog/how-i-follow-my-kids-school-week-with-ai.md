@@ -1,6 +1,6 @@
 ---
 title: "How I follow my kids' school week with the help of AI"
-description: "Six kids, eKool and Stuudium, and too much to follow. How an AI agent turns each kid's school week into a one-page summary on the phone, in about 10 minutes a week."
+description: "Following kids' school life in eKool and Stuudium is a real mental load. How an AI agent turns each kid's school week into a one-page summary on the phone, in about 10 minutes a week."
 pubDate: 2026-12-11
 ---
 
