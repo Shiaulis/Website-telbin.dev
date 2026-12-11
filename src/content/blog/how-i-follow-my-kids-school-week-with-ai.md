@@ -2,6 +2,7 @@
 title: "How I follow my kids' school week with the help of AI"
 description: "Following kids' school life in eKool and Stuudium is a real mental load. How an AI agent turns each kid's school week into a one-page summary on the phone, in about 10 minutes a week."
 pubDate: 2026-12-11
+image: "/images/how-i-follow-my-kids-school-week-with-ai/school-week-reports.jpg"
 ---
 
 With my big kärgpere (blended family), it is very difficult to follow what is happening in each kid's life at school. Every day I tried to keep up with each of them, and it was a real mental load: reading, following conversations, every other parent's comment, grades, and so on. Our kids use both eKool and Stuudium, the two school portals in Estonia where teachers post grades, homework and messages. Both have complex interfaces, so it's hard to find your way around them, and even harder to switch between kids to follow it all.
