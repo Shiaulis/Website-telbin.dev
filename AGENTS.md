@@ -52,11 +52,24 @@ Frontmatter fields: `title`, `description` and `pubDate` are required. `updatedD
 ## Workflow and deploy
 
 - Pushing does not deploy (owner decision, 2 December 2026). Every push to `master` (and every PR) runs `.github/workflows/ci.yml`: `npm ci` and `npm run verify`. The site goes live only when the owner runs `.github/workflows/deploy.yml` by hand (GitHub > Actions > Deploy to Hostinger > Run workflow, branch `master`): `npm run verify`, then `rsync --delete` of `dist/` to production. Agents never start a deploy unless the owner asks. The deploy also builds a second site from the private `nkk-onboarding` repo into `dist/nkk-onboarding/` (served at `/nkk-onboarding/`, unlisted); never add a route or file with that name here.
-- The owner's check is a preview, done before the deploy rather than before the push. For any change that affects the rendered site, run `npm run build && npm run preview`, give the owner the preview URL and the pages to look at, and tell them what is waiting for deploy. Afterwards, dispose of the preview: stop the `astro preview` process and make sure nothing is still listening on its port. Changes that don't affect the rendered site (docs, CI config) need no preview.
-- Push straight to `master`, no PRs (owner decision, 2 December 2026): `git pull --rebase`, run `npm run verify`, then push. Never force-push `master`; it keeps linear history. Check that CI is green before telling the owner a change is ready to deploy.
+- The owner's check is a preview, done before the deploy rather than before the push. For a change that affects what the site shows or how it looks, preview the production build before reporting: `npm run build && npm run preview -- --host`. Only the build applies the CSP, so `npm run dev` hides CSP errors; check the browser console. Astro prints a local URL and a Network URL (for a phone on the same Wi-Fi) and picks another port when 4321 is taken, so use the printed URLs. Give both to the owner with the pages to check, and wait for their OK before saying the change is ready to deploy. Afterwards stop the preview process and make sure nothing still listens on its port. Changes that don't affect the rendered site (docs, CI config) need no preview. Tell the owner what is waiting for deploy.
+- Run `npm run verify` before every push (see Shared rules). Check that CI is green before telling the owner a change is ready to deploy.
 - `rsync` updates the server but not Hostinger's CDN cache. After a change to headers in `public/.htaccess`, the owner purges the CDN cache in hPanel, so tell them when it is ready to deploy.
 - Commit subjects are short and imperative, such as "Add Mastodon profile verification link".
 - GitHub Actions are pinned to full commit SHAs with a version comment. Keep them that way. Dependabot opens the bump PRs.
 - When behavior, structure or commands change, update `README.md` (and `BRAND.md` for visual changes) in the same commit.
 - For HTML, CSS or client-side JS work, use the `modern-web-guidance` skill first.
 - New or changed pages must follow the AI visibility checklist in telbin-home docs/web-stack.md.
+
+## Shared rules
+
+Copied from [telbin-home](https://github.com/Shiaulis/telbin-home) `AGENTS.md`, where they are kept. Change them there and in every repo's copy together.
+
+- **Linear history.** Push straight to `master`, no PRs: `git pull --rebase`, run `npm run verify`, then push. If the push is rejected, pull --rebase again, re-run the checks and push again. Never force-push `master`, and never merge `master` into a branch. PRs that still come in (Crowdin, Dependabot) are squash-merged.
+- **Agents work as `telbin-bot`.** Author each commit as `telbin-bot <361091189+telbin-bot@users.noreply.github.com>` (`git -c user.name=telbin-bot -c user.email=361091189+telbin-bot@users.noreply.github.com commit ...`), never by changing the git config. Push and comment on GitHub with the `telbin-bot` login where the session has it.
+- The owner is an iOS developer first. On every web change, say briefly why it is needed and what practical difference it makes.
+- No new third-party dependencies, CDNs, remote fonts or trackers without the owner's approval.
+- Keep changes scoped to the task. No drive-by refactoring.
+- Never commit secrets or personal data (SSH keys, hostnames from secrets, API keys, Apple ID, private emails, phone numbers).
+- Never mention the owner's Apple Developer account, membership or its status, in any file, commit, PR or comment.
+- Never create or push tags.
