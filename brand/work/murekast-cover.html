@@ -1,0 +1,58 @@
+<!doctype html>
+<!--
+  Source for public/images/work/murekast-cover.jpg (Work page cover, 1200x675, exported at 2x = 2400x1350).
+  Uses the Plus Jakarta Sans files from node_modules, so run `npm ci` first. Render from the repo root:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --allow-file-access-from-files --force-device-scale-factor=2 --window-size=1200,675 --screenshot="$PWD/brand/work/murekast-cover.png" "file://$PWD/brand/work/murekast-cover.html"
+  then convert to JPG: sips -s format jpeg -s formatOptions 85 brand/work/murekast-cover.png --out public/images/work/murekast-cover.jpg
+  The screenshot is the request form from the blog post (demo data only).
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("../../node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2") format("woff2");
+    font-weight: 700;
+  }
+  @font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("../../node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-500-normal.woff2") format("woff2");
+    font-weight: 500;
+  }
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 1200px; height: 675px; overflow: hidden; position: relative;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    color: #F2F5FA;
+    background:
+      radial-gradient(560px 440px at 76% 44%, rgba(110, 165, 235, 0.35), transparent 70%),
+      linear-gradient(160deg, #143A66 0%, #0F2A4B 55%, #0A1B31 100%);
+  }
+  .title {
+    position: absolute; left: 110px; top: 50%; transform: translateY(-50%);
+  }
+  .title h1 { margin: 0; font-size: 84px; font-weight: 700; letter-spacing: -0.025em; line-height: 1; }
+  .title p { margin: 18px 0 0; font-size: 26px; font-weight: 500; color: rgba(242, 245, 250, 0.72); letter-spacing: -0.005em; }
+  .window {
+    position: absolute; left: 640px; top: 96px; width: 620px; height: 640px;
+    border-radius: 14px; overflow: hidden;
+    background: #fff;
+    box-shadow: 0 0 0 1.5px rgba(255,255,255,.08), 0 30px 60px rgba(0, 0, 0, 0.45);
+  }
+  .bar { height: 34px; background: #E4E6EA; display: flex; align-items: center; gap: 7px; padding-left: 14px; }
+  .bar span { width: 10px; height: 10px; border-radius: 50%; background: #B9BEC8; }
+  .window img { display: block; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+  <div class="title">
+    <h1>Murekast</h1>
+    <p>A small open source help desk</p>
+  </div>
+  <div class="window">
+    <div class="bar"><span></span><span></span><span></span></div>
+    <img src="../../public/images/i-needed-a-simple-help-desk/request-form.png" alt="">
+  </div>
+</body>
+</html>

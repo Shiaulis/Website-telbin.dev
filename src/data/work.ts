@@ -89,6 +89,45 @@ export const workProjects: WorkProject[] = [
 		],
 	},
 	{
+		slug: 'murekast',
+		title: 'Murekast',
+		tags: 'Web · Open Source · AI Agents',
+		summary:
+			'A small open source help desk for one organization, built in a weekend with AI agents. Anyone can send a request through a form without an account, one person passes it to the right handler, and everyone follows the request by email. It works in Estonian and English.',
+		storyUrl: '/blog/i-needed-a-simple-help-desk/',
+		storyLabel: 'Read how I built it in a weekend',
+		coverImage: {
+			src: '/images/work/murekast-cover.jpg',
+			alt: 'The Murekast request form in a browser window on a dark blue background',
+			width: 2400,
+			height: 1350,
+		},
+		artifacts: [
+			{
+				kind: 'Web App',
+				title: 'Murekast Demo',
+				url: 'https://murekast.telbin.dev',
+				urlLabel: 'murekast.telbin.dev',
+				description:
+					'A running demo. Anyone can send a request through the form and follow it from the link in their email, with no account and no password. The staff side is by invitation.',
+				repoUrl: 'https://github.com/Shiaulis/murekast',
+				repoLabel: 'Source on GitHub (MIT)',
+			},
+			{
+				kind: 'Engineering',
+				title: 'Small and Tested',
+				description:
+					'A simple site and a database, hosted in the EU. About 400 automatic tests cover most of the functionality. The form has spam protection, the database is backed up daily with a tested restore, and no secret is stored in plain text.',
+			},
+			{
+				kind: 'AI Workflows',
+				title: 'Built with AI Agents',
+				description:
+					'Started with an interview by the agent that produced a design document, a glossary and a list of tickets. The agents wrote the code. I made the decisions, tested on the real site and handled every secret by hand.',
+			},
+		],
+	},
+	{
 		slug: 'pipedrive',
 		title: 'Pipedrive',
 		tags: 'iOS · Swift · Team Lead · AI Workflows',
