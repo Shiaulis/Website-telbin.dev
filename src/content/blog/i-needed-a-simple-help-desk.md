@@ -2,7 +2,7 @@
 title: "I needed a simple help desk, so I built one in a weekend"
 description: "A volunteer organization needed one place for requests for help. Existing tools were too big or too expensive, so I built Murekast, a small open source help desk, in a weekend with AI agents."
 pubDate: 2026-12-14
-image: "/images/i-needed-a-simple-help-desk/request-form.png"
+image: "/images/work/murekast-cover.jpg"
 ---
 
 While helping a volunteer organization I'm a member of with websites and other technical questions, I noticed a need for one central place to deal with any technical issue a member might run into. And a way for other volunteers to respond and help, without disturbing the main office about minor issues.
