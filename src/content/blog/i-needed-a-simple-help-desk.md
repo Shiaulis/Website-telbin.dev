@@ -19,11 +19,20 @@ Here is how it works:
 - The responsible person (the operator) reads it and passes it to the right person.
 - The right person (the handler) answers from the app, and the person who asked follows everything from a link in their email, with no account and no password.
 
-![The home page of the demo.](/images/i-needed-a-simple-help-desk/home.png)
+<figure>
+<img src="/images/i-needed-a-simple-help-desk/home.png" alt="Murekast demo home page" width="2400" height="1120">
+<figcaption>The home page of the demo.</figcaption>
+</figure>
 
-![The request form: topic, priority, contact, and what is wrong.](/images/i-needed-a-simple-help-desk/request-form.png)
+<figure>
+<img src="/images/i-needed-a-simple-help-desk/request-form.png" alt="Murekast request form" width="2400" height="2846">
+<figcaption>The request form: topic, priority, contact, and what is wrong.</figcaption>
+</figure>
 
-![The page a person gets back to from every email: the status and the messages.](/images/i-needed-a-simple-help-desk/request-page.png)
+<figure>
+<img src="/images/i-needed-a-simple-help-desk/request-page.png" alt="Murekast request page" width="2400" height="1920">
+<figcaption>The page a person gets back to from every email: the status and the messages.</figcaption>
+</figure>
 
 ## From an idea to a plan
 
@@ -37,11 +46,17 @@ I used [Railway](https://railway.com) for hosting, since it is very AI friendly:
 
 The first round took the agents a couple of hours. With some tweaks it was good enough to use as a basis, and on Sunday morning it was live.
 
-![The request form on Saturday night, a few hours in. Compare it with the one above.](/images/i-needed-a-simple-help-desk/early-request-form.png)
+<figure>
+<img src="/images/i-needed-a-simple-help-desk/early-request-form.png" alt="Early version of the Murekast request form" width="2400" height="2410">
+<figcaption>The request form on Saturday night, a few hours in. Compare it with the one above.</figcaption>
+</figure>
 
 The rest of the weekend I was constantly testing, refining and adding features: replying to a request straight from email, spam guards on the form, daily backups. I used a combination of Claude Fable and Claude Opus. My part was to make decisions, test on the real site and say what was wrong.
 
-![The board: every request, who has it, and how long it has waited.](/images/i-needed-a-simple-help-desk/board.png)
+<figure>
+<img src="/images/i-needed-a-simple-help-desk/board.png" alt="Murekast board with three requests" width="2400" height="1400">
+<figcaption>The board: every request, who has it, and how long it has waited.</figcaption>
+</figure>
 
 I liked seeing how well the app worked on mobile devices out of the box. Even attaching a file worked nicely and needed only minor tweaks.
 

@@ -87,6 +87,15 @@ Post content here...
 
 `title`, `description` and `pubDate` are required; everything else is optional (schema in `src/content.config.ts`).
 
+The text in `![text](/images/pic.png)` is alt text: screen readers and feed readers use it, but the page does not show it. For a visible caption under an image, write the figure as HTML in the post:
+
+```html
+<figure>
+<img src="/images/pic.png" alt="Short description" width="2400" height="1120">
+<figcaption>The caption shown under the image.</figcaption>
+</figure>
+```
+
 ## Deployment
 
 Pushes to `master` run [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (`npm run verify`: check, then build) and never deploy. To go live, run [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) by hand (Actions > Deploy to Hostinger > Run workflow, branch `master`): it runs `npm run verify` and syncs `./dist/` to Hostinger with rsync over SSH.

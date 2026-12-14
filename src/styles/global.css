@@ -1053,6 +1053,24 @@ footer {
     border: 1px solid var(--border-color);
 }
 
+/* A screenshot with a visible caption: <figure><img><figcaption> written as HTML in the post. */
+.post-content figure {
+    margin: 24px 0;
+}
+
+.post-content figure img {
+    margin: 0;
+}
+
+.post-content figcaption {
+    margin-top: 8px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted-text-color);
+    text-align: center;
+}
+
 @media (max-width: 600px) {
     .blog-section {
         padding: 40px 20px;
