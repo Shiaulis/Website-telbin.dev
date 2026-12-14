@@ -54,15 +54,6 @@ I liked seeing how well the app worked on mobile devices out of the box. Even at
 
 Everything connected to secrets I did by hand, so they don't end up in an AI transcript.
 
-I have been building mobile apps for ten years, and this project needed none of my iOS knowledge. But knowing version management and security best practices, knowing what questions to ask the AI and how to make a UI more user friendly helps to build the right tool:
-
-- about 400 automatic tests cover most of the functionality
-- the request form has spam protection
-- emails that land in a person's mailbox have a low chance of being treated as spam
-- the database can be backed up every day, and I tested that a backup can be restored
-- secrets are not stored anywhere in plain text
-- it works in Estonian and English
-
 What this project proved to me:
 
 - I feel more sure about building full stack apps with AI agents.
