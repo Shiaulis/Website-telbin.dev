@@ -94,7 +94,7 @@ export const workProjects: WorkProject[] = [
 		tags: 'Web · Open Source · AI Agents',
 		summary:
 			'A small open source help desk for one organization, built in a weekend with AI agents. Anyone can send a request through a form without an account, one person passes it to the right handler, and everyone follows the request by email. It works in Estonian and English.',
-		storyUrl: '/blog/i-needed-a-simple-help-desk/',
+		storyUrl: '/blog/murekast-small-attempt-to-make-a-product-prototype/',
 		storyLabel: 'Read how I built it in a weekend',
 		coverImage: {
 			src: '/images/work/murekast-cover.jpg',

@@ -12,7 +12,7 @@
 
 ## Blog posts
 
-- [Murekast. Small attempt to make a product prototype](https://telbin.dev/blog/i-needed-a-simple-help-desk/): Building Murekast, a small open source help desk for a volunteer organization, in a weekend with AI agents.
+- [Murekast. Small attempt to make a product prototype](https://telbin.dev/blog/murekast-small-attempt-to-make-a-product-prototype/): Building Murekast, a small open source help desk for a volunteer organization, in a weekend with AI agents.
 - [Why people give up on AI after one try](https://telbin.dev/blog/why-people-give-up-on-ai-after-one-try/): Why many people quit AI after one bad result, and why sitting next to a person helps more than courses and prompt lists.
 - [Finally finishing my website: what AI changed for me](https://telbin.dev/blog/finally-finishing-my-website/): How AI coding agents turned years of unfinished personal website attempts into a real product.
 - [What I've learned while shipping my app with AI](https://telbin.dev/blog/what-ive-learned-while-shipping-my-app/): Reviving the iOS weather app Eesti Ilm in a week with AI agents.
